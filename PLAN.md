@@ -6,7 +6,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
 ## Etapele
 
 - [x] `etapa-00` – Introducere: scheletul repo-ului, baza de date (Anexa A), rulatorul de teste, generatorul Word
-- [ ] `etapa-01` – Mediul de lucru: .NET, soluția și prima fereastră
+- [x] `etapa-01` – Mediul de lucru: .NET, soluția și prima fereastră
 - [ ] `etapa-02` – Modelul domeniului în C#: clase, validare, teste unitare
 - [ ] `etapa-03` – Conectarea la Oracle cu ODP.NET și fișierul de configurare
 - [ ] `etapa-04` – Citirea datelor: comenzi, parametri, depozite
@@ -42,7 +42,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
    - .NET 10 (LTS, SDK 10.0.400) cu C# 14. .NET 11 a apărut, dar este o versiune cu suport scurt (STS);
    - `Oracle.ManagedDataAccess.Core` 23.26.401;
    - `Microsoft.Extensions.Configuration.Json` și `.EnvironmentVariables` 10.0.16;
-   - `xunit.v3` 4.0.4, `xunit.runner.visualstudio` 4.0.2, `Microsoft.NET.Test.Sdk` 18.13.0.
+   - `xunit.v3` 4.0.4, pe **Microsoft Testing Platform**. În .NET 10, `dotnet test` cu xUnit v3 cere opțiunea din `global.json` (`"test": { "runner": "Microsoft.Testing.Platform" }`); fără ea, comanda refuză să ruleze (VSTest). De aceea nu folosim `Microsoft.NET.Test.Sdk` și `xunit.runner.visualstudio`, iar comanda este `dotnet test --solution ELibrary.slnx`.
 7. **Testele:** un singur script, `tests/ruleaza.ps1`, care merge în Windows PowerShell 5.1 și în PowerShell 7 (Linux, GitHub Actions). Pașii:
    - pornește containerul de test `elib-app-test` (fără volum, port `127.0.0.1:1524`);
    - creează baza din `sql/` și rulează verificările `tests/db/*.sql`;
@@ -62,4 +62,4 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
 
 ## Corecturi și note
 
-- (încă nimic)
+- Lucrarea 0 spune că proiectul de teste apare în Lucrarea 1, iar  în Lucrarea 2: așa a rămas. Primele teste (Lucrarea 1) verifică structura soluției, pentru că încă nu există cod testabil în afara ferestrelor.

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ELibrary.App/ELibrary.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ELibrary.Tests/ELibrary.Tests.csproj" />
+  </Folder>
+</Solution>

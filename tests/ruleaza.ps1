@@ -71,7 +71,7 @@ try {
         # testele de integrare se conecteaza la baza de test (vezi src/ELibrary.Data/Configurare.cs)
         $env:ELIB_ConnectionStrings__Biblioteca = "User Id=bib_6403_1;Password=Bib6403_1;Data Source=//localhost:$portTest/XEPDB1"
         if ($FaraBaza) { $env:ELIB_FARA_BAZA = "1" }
-        & dotnet test ELibrary.slnx --nologo -v q
+        & dotnet test --solution ELibrary.slnx
         if ($LASTEXITCODE -ne 0) { Write-Host "  [ESEC] dotnet test" -ForegroundColor Red; $esecuri++ }
         else { Write-Host "  [OK]   dotnet test" -ForegroundColor Green }
     }

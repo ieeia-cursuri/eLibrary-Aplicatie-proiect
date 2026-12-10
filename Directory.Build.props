@@ -1,0 +1,17 @@
+<!--
+  Setarile comune tuturor proiectelor din solutie (MSBuild le citeste automat
+  din acest fisier, aflat intr-un folder parinte al proiectelor).
+-->
+<Project>
+  <PropertyGroup>
+    <!-- tipurile referinta nu pot fi null decat daca o spunem explicit (string?) -->
+    <Nullable>enable</Nullable>
+    <!-- using-urile uzuale (System, System.IO, System.Linq...) sunt implicite -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- proiectele Windows se pot compila si pe Linux/macOS (GitHub Actions) -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Version>0.1.0</Version>
+    <Company>Universitatea Tehnica Gheorghe Asachi din Iasi</Company>
+    <Product>eLibrary</Product>
+  </PropertyGroup>
+</Project>

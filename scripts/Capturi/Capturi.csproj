@@ -1,0 +1,19 @@
+<!--
+  Instrumentul care face capturile de ecran din lectii (docs/img/NN-*.png).
+  Nu face parte din solutie: deschide ferestrele aplicatiei pe baza de test
+  si le salveaza ca imagini PNG. Utilizare (din radacina proiectului):
+    dotnet run (in scripts/Capturi), cu argumentele: fereastra fisier.png
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ELibrary.App\ELibrary.App.csproj" />
+  </ItemGroup>
+
+</Project>
