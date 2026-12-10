@@ -29,4 +29,29 @@ public class DatabaseErrorsTests
         Assert.Null(DatabaseErrors.OracleCode(new TimeoutException("prea lent")));
         Assert.Equal("prea lent", DatabaseErrors.Describe(new TimeoutException("prea lent")));
     }
+
+    // mesajele de mai jos sunt cele trimise de Oracle 21c (Lucrarea 6)
+    [Theory]
+    [InlineData("ORA-00001: unique constraint (BIB_6403_1.UK_CITITORI_EMAIL) violated", "UK_CITITORI_EMAIL")]
+    [InlineData("ORA-02292: integrity constraint (BIB_6403_1.FK_IMPRUMUTURI_CITITOR) violated - child record found", "FK_IMPRUMUTURI_CITITOR")]
+    [InlineData("ORA-12541: Cannot connect. No listener at host ::1 port 1599.", null)]
+    public void ConstraintName_IsReadFromTheMessage(string message, string? expected)
+    {
+        Assert.Equal(expected, DatabaseErrors.ConstraintName(new Exception(message)));
+    }
+
+    [Fact]
+    public void Describe_KnownConstraint_HasItsOwnMessage()
+    {
+        var ex = new Exception("ORA-02292: integrity constraint (BIB_6403_1.FK_IMPRUMUTURI_CITITOR) violated - child record found");
+        Assert.Equal("Cititorul are împrumuturi înregistrate și nu poate fi șters. Îl puteți marca inactiv.",
+            DatabaseErrors.Describe(ex));
+    }
+
+    [Fact]
+    public void Describe_UnknownConstraint_NamesIt()
+    {
+        var ex = new Exception("ORA-00001: unique constraint (BIB_6403_1.UK_EXEMPLARE_COD) violated");
+        Assert.Equal("Valoarea există deja (constrângerea UK_EXEMPLARE_COD).", DatabaseErrors.Describe(ex));
+    }
 }

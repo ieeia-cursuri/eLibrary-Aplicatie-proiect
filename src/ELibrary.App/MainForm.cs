@@ -57,6 +57,12 @@ public partial class MainForm : Form
         ShowSingle(() => new CatalogForm(_database));
     }
 
+    // Cititori > Lista cititorilor
+    private void readersListMenuItem_Click(object sender, EventArgs e)
+    {
+        ShowSingle(() => new ReadersForm(_database));
+    }
+
     /// <summary>
     /// Deschide o fereastra nemodala de tipul T. Daca exista deja una deschisa,
     /// o aduce in fata in loc sa creeze a doua.

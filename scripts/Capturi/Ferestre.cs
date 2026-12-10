@@ -41,6 +41,31 @@ static class Ferestre
             Apeleaza(f, "domainComboBox_SelectionChangeCommitted");   // ca la alegerea cu mouse-ul
             Asteapta(1500);
         }),
+        "cititori" => (new ReadersForm(Baza), f =>
+        {
+            Gaseste<CheckBox>(f, "showInactiveCheckBox").Checked = true;
+            Asteapta(1000);
+            SelecteazaRand(f, "readersGrid", "Ionescu");
+        }),
+        "cititor-modificare" => (new ReaderEditForm(new ReaderRepository(Baza), new ReaderRepository(Baza).GetById(1)), null),
+        "cititor-erori" => (new ReaderEditForm(new ReaderRepository(Baza)), f =>
+        {
+            Gaseste<TextBox>(f, "lastNameTextBox").Text = "Vasilescu";
+            Gaseste<TextBox>(f, "emailTextBox").Text = "vasilescu@exemplu";
+            Gaseste<TextBox>(f, "phoneTextBox").Text = "0740-111-222";
+            Gaseste<Button>(f, "saveButton").PerformClick();
+            Asteapta(500);
+        }),
+        "cititor-email-duplicat" => (new ReaderEditForm(new ReaderRepository(Baza)), f =>
+        {
+            Gaseste<TextBox>(f, "lastNameTextBox").Text = "Vasilescu";
+            Gaseste<TextBox>(f, "firstNameTextBox").Text = "Andrei";
+            Gaseste<TextBox>(f, "emailTextBox").Text = "andrei.popescu@exemplu.ro";
+            var categorie = Gaseste<ComboBox>(f, "categoryComboBox");
+            categorie.SelectedIndex = 0;
+            Gaseste<Button>(f, "saveButton").PerformClick();
+            Asteapta(1000);
+        }),
         _ => throw new ArgumentException($"Fereastra necunoscuta: {nume}")
     };
 

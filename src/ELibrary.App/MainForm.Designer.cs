@@ -33,6 +33,8 @@ partial class MainForm
         exitMenuItem = new ToolStripMenuItem();
         catalogMenu = new ToolStripMenuItem();
         searchCatalogMenuItem = new ToolStripMenuItem();
+        readersMenu = new ToolStripMenuItem();
+        readersListMenuItem = new ToolStripMenuItem();
         helpMenu = new ToolStripMenuItem();
         connectionMenuItem = new ToolStripMenuItem();
         aboutSeparator = new ToolStripSeparator();
@@ -48,7 +50,7 @@ partial class MainForm
         // 
         // menuStrip
         // 
-        menuStrip.Items.AddRange(new ToolStripItem[] { fileMenu, catalogMenu, helpMenu });
+        menuStrip.Items.AddRange(new ToolStripItem[] { fileMenu, catalogMenu, readersMenu, helpMenu });
         menuStrip.Location = new Point(0, 0);
         menuStrip.Name = "menuStrip";
         menuStrip.Size = new Size(884, 24);
@@ -83,6 +85,21 @@ partial class MainForm
         searchCatalogMenuItem.Size = new Size(200, 22);
         searchCatalogMenuItem.Text = "&Caută cărți...";
         searchCatalogMenuItem.Click += searchCatalogMenuItem_Click;
+        // 
+        // readersMenu
+        // 
+        readersMenu.DropDownItems.AddRange(new ToolStripItem[] { readersListMenuItem });
+        readersMenu.Name = "readersMenu";
+        readersMenu.Size = new Size(60, 20);
+        readersMenu.Text = "C&ititori";
+        // 
+        // readersListMenuItem
+        // 
+        readersListMenuItem.Name = "readersListMenuItem";
+        readersListMenuItem.ShortcutKeys = Keys.Control | Keys.L;
+        readersListMenuItem.Size = new Size(220, 22);
+        readersListMenuItem.Text = "&Lista cititorilor...";
+        readersListMenuItem.Click += readersListMenuItem_Click;
         // 
         // helpMenu
         // 
@@ -189,6 +206,8 @@ partial class MainForm
     private ToolStripMenuItem exitMenuItem;
     private ToolStripMenuItem catalogMenu;
     private ToolStripMenuItem searchCatalogMenuItem;
+    private ToolStripMenuItem readersMenu;
+    private ToolStripMenuItem readersListMenuItem;
     private ToolStripMenuItem helpMenu;
     private ToolStripMenuItem connectionMenuItem;
     private ToolStripSeparator aboutSeparator;

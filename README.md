@@ -22,6 +22,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | `etapa-03` | Conectarea la Oracle cu ODP.NET și fișierul de configurare | [03-conectarea-la-oracle](docs/03-conectarea-la-oracle.md) | publicată |
 | `etapa-04` | Citirea datelor: comenzi, parametri, depozite | [04-citirea-datelor](docs/04-citirea-datelor.md) | publicată |
 | `etapa-05` | Fereastra catalogului: DataGridView, căutare și filtre | [05-fereastra-catalogului](docs/05-fereastra-catalogului.md) | publicată |
+| `etapa-06` | Gestiunea cititorilor: formulare de editare și validare | [06-gestiunea-cititorilor](docs/06-gestiunea-cititorilor.md) | publicată |
 
 ## Ce trebuie instalat
 

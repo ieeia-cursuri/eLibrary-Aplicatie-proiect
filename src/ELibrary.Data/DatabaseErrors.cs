@@ -4,12 +4,29 @@ using Oracle.ManagedDataAccess.Client;
 namespace ELibrary.Data;
 
 /// <summary>
-/// Explicatii pentru erorile de conexiune frecvente, pe intelesul utilizatorului.
+/// Explicatii pentru erorile Oracle frecvente, pe intelesul utilizatorului:
+/// erorile de conexiune (Lucrarea 3) si incalcarea constrangerilor (Lucrarea 6).
 /// </summary>
 public static partial class DatabaseErrors
 {
     [GeneratedRegex(@"ORA-(\d{5})")]
     private static partial Regex OraCode();
+
+    // numele constrangerii din mesaj: "unique constraint (BIB_6403_1.UK_CITITORI_EMAIL) violated"
+    [GeneratedRegex(@"\(([A-Z0-9_$#""]+)\.([A-Z0-9_$#""]+)\)")]
+    private static partial Regex Constraint();
+
+    /// <summary>
+    /// Mesajele pentru constrangerile pe care utilizatorul le poate incalca din interfata.
+    /// Cheia este numele constrangerii din sql/01_schema.sql, cu litere mari.
+    /// </summary>
+    private static readonly Dictionary<string, string> ConstraintMessages = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["UK_CITITORI_EMAIL"] = "Există deja un cititor cu această adresă de e-mail.",
+        ["FK_IMPRUMUTURI_CITITOR"] = "Cititorul are împrumuturi înregistrate și nu poate fi șters. Îl puteți marca inactiv.",
+        ["FK_REZERVARI_CITITOR"] = "Cititorul are rezervări înregistrate și nu poate fi șters. Îl puteți marca inactiv.",
+        ["FK_CITITORI_CATEGORIE"] = "Categoria aleasă nu există.",
+    };
 
     /// <summary>
     /// Codul Oracle cel mai precis al unei erori. ODP.NET raporteaza o conexiune esuata
@@ -28,12 +45,34 @@ public static partial class DatabaseErrors
         return code;
     }
 
+    /// <summary>
+    /// Numele constrangerii incalcate (ORA-00001, ORA-02290, ORA-02291, ORA-02292), fara schema:
+    /// "UK_CITITORI_EMAIL". Null daca eroarea nu priveste o constrangere.
+    /// </summary>
+    public static string? ConstraintName(Exception ex)
+    {
+        for (Exception? e = ex; e != null; e = e.InnerException)
+        {
+            Match m = Constraint().Match(e.Message);
+            if (m.Success) return m.Groups[2].Value.Trim('"');
+        }
+        return null;
+    }
+
     /// <summary>Mesajul pentru utilizator.</summary>
     public static string Describe(Exception ex)
     {
+        if (ConstraintName(ex) is string name && ConstraintMessages.TryGetValue(name, out string? message))
+            return message;
+
         int? code = OracleCode(ex);
         return code switch
         {
+            1 => $"Valoarea există deja (constrângerea {ConstraintName(ex)}).",
+            1400 => "Lipsește o valoare obligatorie (ORA-01400).",
+            2290 => $"Valoarea nu respectă regula {ConstraintName(ex)} (ORA-02290).",
+            2291 => $"Valoarea trimisă nu există în tabela părinte ({ConstraintName(ex)}).",
+            2292 => $"Înregistrarea este folosită în altă tabelă ({ConstraintName(ex)}) și nu poate fi ștearsă.",
             1017 => "Utilizatorul sau parola sunt greșite (ORA-01017). Verificați șirul de conexiune din appsettings.json.",
             12514 => "Serverul nu cunoaște serviciul cerut (ORA-12514). Verificați numele serviciului (XEPDB1).",
             12541 or 12543 or 12545 or 50201 =>
