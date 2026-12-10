@@ -101,7 +101,8 @@ public static partial class DatabaseErrors
             2292 => $"Înregistrarea este folosită în altă tabelă ({ConstraintName(ex)}) și nu poate fi ștearsă.",
             1017 => "Utilizatorul sau parola sunt greșite (ORA-01017). Verificați șirul de conexiune din appsettings.json.",
             12514 => "Serverul nu cunoaște serviciul cerut (ORA-12514). Verificați numele serviciului (XEPDB1).",
-            12541 or 12543 or 12545 or 50201 =>
+            // ORA-50232 ("Network Transport"): asa raporteaza ODP.NET pe Linux un port pe care nu asculta nimeni
+            12541 or 12543 or 12545 or 50201 or 50232 =>
                 $"Serverul nu răspunde (ORA-{code}). Porniți baza (docker compose up -d) și verificați portul.",
             int c => $"Eroare Oracle ORA-{c:00000}: {Innermost(ex).Message.Split('\n')[0]}",
             null => ex.Message

@@ -17,6 +17,17 @@ public class DatabaseErrorsTests
     }
 
     [Fact]
+    public void Describe_RefusedConnectionOnLinux()
+    {
+        // pe Linux (GitHub Actions), ODP.NET raporteaza portul gresit cu ORA-50232, nu cu ORA-12541
+        var ex = new Exception("ORA-50201: Oracle Communication: Failed to connect to server",
+                     new Exception("ORA-50232: ORA-50232: Network Transport"));
+
+        Assert.Equal(50232, DatabaseErrors.OracleCode(ex));
+        Assert.Contains("nu răspunde", DatabaseErrors.Describe(ex));
+    }
+
+    [Fact]
     public void Describe_UnknownService()
     {
         var ex = new Exception("ORA-50201", new Exception("ORA-12514: Cannot connect to database. Service XEPDB9 is not registered"));

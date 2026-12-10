@@ -4,6 +4,14 @@ Toate schimbările importante ale aplicației eLibrary, de la cea mai nouă la c
 Formatul urmează [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), iar versiunile respectă
 [versionarea semantică](https://semver.org/) (`MAJOR.MINOR.PATCH`, Lucrarea 13).
 
+## [Nepublicat]
+
+Schimbările de după ultima versiune livrată; intră în versiunea următoare.
+
+### Corectat
+
+- Pe Linux, o conexiune refuzată (ORA-50232) apărea ca „Eroare Oracle” în loc de mesajul „Serverul nu răspunde”. Testele de pe GitHub Actions picau din acest motiv de la `etapa-03`.
+
 ## [1.0.0] - 2026-12-10
 
 Prima versiune livrată bibliotecii.
