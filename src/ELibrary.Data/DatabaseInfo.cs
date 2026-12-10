@@ -12,11 +12,11 @@ public record DatabaseInfo(
     int BookCount,
     TimeSpan ConnectTime)
 {
-    /// <summary>Deschide o conexiune si citeste informatiile.</summary>
-    public static DatabaseInfo Read(ConnectionFactory factory)
+    /// <summary>Deschide o conexiune si citeste informatiile, fara sa blocheze firul apelantului.</summary>
+    public static async Task<DatabaseInfo> ReadAsync(ConnectionFactory factory, CancellationToken cancellationToken = default)
     {
         var watch = Stopwatch.StartNew();
-        using OracleConnection connection = factory.Open();
+        using OracleConnection connection = await factory.OpenAsync(cancellationToken).ConfigureAwait(false);
         watch.Stop();
 
         using OracleCommand command = connection.CreateCommand();
@@ -24,8 +24,8 @@ public record DatabaseInfo(
             "SELECT USER, SYS_CONTEXT('USERENV', 'SERVICE_NAME'), SYS_CONTEXT('USERENV', 'SERVER_HOST'), " +
             "       (SELECT COUNT(*) FROM carti) " +
             "FROM   dual";
-        using OracleDataReader reader = command.ExecuteReader();
-        reader.Read();
+        using var reader = (OracleDataReader)await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
+        await reader.ReadAsync(cancellationToken).ConfigureAwait(false);
         return new DatabaseInfo(
             ServerVersion: connection.ServerVersion,
             User: reader.GetString(0),

@@ -46,6 +46,25 @@ public class ConnectionFactory
         }
     }
 
+    /// <summary>
+    /// Varianta asincrona a lui Open: firul apelantului nu asteapta conectarea.
+    /// Token-ul de anulare opreste o conectare care nu mai este necesara.
+    /// </summary>
+    public async Task<OracleConnection> OpenAsync(CancellationToken cancellationToken = default)
+    {
+        var connection = new OracleConnection(ConnectionString);
+        try
+        {
+            await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
+            return connection;
+        }
+        catch
+        {
+            connection.Dispose();
+            throw;
+        }
+    }
+
     /// <summary>Sirul de conexiune cu parola ascunsa, pentru afisare.</summary>
     public string SafeDescription()
     {

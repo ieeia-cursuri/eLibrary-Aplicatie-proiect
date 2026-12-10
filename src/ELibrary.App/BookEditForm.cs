@@ -44,7 +44,7 @@ public partial class BookEditForm : Form
     /// <summary>Titlul cartii salvate.</summary>
     public string BookTitle => titleTextBox.Text.Trim();
 
-    private void BookEditForm_Load(object sender, EventArgs e)
+    private async void BookEditForm_Load(object sender, EventArgs e)
     {
         try
         {
@@ -52,7 +52,7 @@ public partial class BookEditForm : Form
             publishers.AddRange(_books.GetPublishers());
             publisherComboBox.DataSource = publishers;
 
-            domainComboBox.DataSource = _catalog.GetDomains();
+            domainComboBox.DataSource = await _catalog.GetDomainsAsync();
             domainComboBox.SelectedIndex = -1;   // domeniul trebuie ales
 
             availableListBox.DataSource = _books.GetAuthors();

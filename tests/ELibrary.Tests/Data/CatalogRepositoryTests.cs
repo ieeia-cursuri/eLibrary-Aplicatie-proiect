@@ -13,9 +13,9 @@ public class CatalogRepositoryTests
     private static List<string> Titles(IEnumerable<CatalogItem> items) => items.Select(i => i.Title).ToList();
 
     [DbFact]
-    public void Search_WithoutFilters_ReturnsTheWholeCatalogInRomanianOrder()
+    public async Task Search_WithoutFilters_ReturnsTheWholeCatalogInRomanianOrder()
     {
-        var items = _catalog.Search(null);
+        var items = await _catalog.SearchAsync(null);
 
         Assert.Equal(29, items.Count);
         Assert.Equal("Analiză matematică pentru ingineri", items[0].Title);
@@ -25,41 +25,41 @@ public class CatalogRepositoryTests
     }
 
     [DbFact]
-    public void Search_FindsByAuthor()
+    public async Task Search_FindsByAuthor()
     {
-        Assert.Equal(["Ion", "Pădurea spânzuraților"], Titles(_catalog.Search("rebreanu")));
+        Assert.Equal(["Ion", "Pădurea spânzuraților"], Titles(await _catalog.SearchAsync("rebreanu")));
     }
 
     [DbTheory]
     [InlineData("morometii")]
     [InlineData("MOROMEȚII")]
     [InlineData("  romet ")]
-    public void Search_IgnoresDiacriticsCaseAndSpaces(string text)
+    public async Task Search_IgnoresDiacriticsCaseAndSpaces(string text)
     {
-        Assert.Equal(["Moromeții"], Titles(_catalog.Search(text)));
+        Assert.Equal(["Moromeții"], Titles(await _catalog.SearchAsync(text)));
     }
 
     [DbTheory]
     [InlineData(1, 18)]    // Literatura, cu romanele, poezia, SF-ul si romanele politiste
     [InlineData(10, 7)]    // Informatica: Baze de date + Programare
     [InlineData(12, 4)]    // Baze de date
-    public void Search_ByDomain_IncludesTheSubdomains(int domainId, int expected)
+    public async Task Search_ByDomain_IncludesTheSubdomains(int domainId, int expected)
     {
-        Assert.Equal(expected, _catalog.Search(null, domainId).Count);
+        Assert.Equal(expected, (await _catalog.SearchAsync(null, domainId)).Count);
     }
 
     [DbFact]
-    public void Search_TextAndDomainTogether()
+    public async Task Search_TextAndDomainTogether()
     {
         // Mihaela Ionescu are o carte de matematica (Stiinte) si una de masini electrice (Tehnica)
-        Assert.Equal(2, _catalog.Search("ionescu").Count);
-        Assert.Equal(["Mașini electrice"], Titles(_catalog.Search("ionescu", 3)));
+        Assert.Equal(2, (await _catalog.SearchAsync("ionescu")).Count);
+        Assert.Equal(["Mașini electrice"], Titles(await _catalog.SearchAsync("ionescu", 3)));
     }
 
     [DbFact]
-    public void Search_ReadsAllColumnsOfTheView()
+    public async Task Search_ReadsAllColumnsOfTheView()
     {
-        CatalogItem dsc = Assert.Single(_catalog.Search("database system concepts"));
+        CatalogItem dsc = Assert.Single(await _catalog.SearchAsync("database system concepts"));
 
         Assert.Equal("Abraham Silberschatz, Henry F. Korth, S. Sudarshan", dsc.Authors);
         Assert.Equal("McGraw-Hill", dsc.Publisher);
@@ -70,10 +70,10 @@ public class CatalogRepositoryTests
     }
 
     [DbFact]
-    public void Search_TheParameterIsNeverSqlCode()
+    public async Task Search_TheParameterIsNeverSqlCode()
     {
         // textul cautat ajunge la server ca valoare, nu ca parte din comanda
-        Assert.Empty(_catalog.Search("' OR 1=1 --"));
+        Assert.Empty(await _catalog.SearchAsync("' OR 1=1 --"));
     }
 
     [DbFact]
@@ -91,9 +91,9 @@ public class CatalogRepositoryTests
     }
 
     [DbFact]
-    public void GetDomains_ReturnsTheTreeInOrder()
+    public async Task GetDomains_ReturnsTheTreeInOrder()
     {
-        var domains = _catalog.GetDomains();
+        var domains = await _catalog.GetDomainsAsync();
 
         Assert.Equal(13, domains.Count);
         Assert.Equal(["Literatură", "Poezie", "Polițist", "Roman", "Științifico-fantastic"],
@@ -104,9 +104,9 @@ public class CatalogRepositoryTests
     }
 
     [DbFact]
-    public void GetCopies_ShowsStateAndLoans()
+    public async Task GetCopies_ShowsStateAndLoans()
     {
-        var copies = _catalog.GetCopies(1);   // Ion
+        var copies = await _catalog.GetCopiesAsync(1);   // Ion
 
         Assert.Equal(["BIB-0001", "BIB-0002", "BIB-0003", "BIB-0004"], copies.Select(c => c.InventoryCode));
         Assert.True(copies[0].IsOnLoan);                         // imprumut in curs

@@ -352,6 +352,7 @@ partial class CatalogForm
         StartPosition = FormStartPosition.CenterParent;
         Text = "Catalog";
         Load += CatalogForm_Load;
+        FormClosed += CatalogForm_FormClosed;
         filterPanel.ResumeLayout(false);
         filterPanel.PerformLayout();
         splitContainer.Panel1.ResumeLayout(false);

@@ -43,7 +43,7 @@ public class BookRepositoryTests
         TestDatabase.Execute("DELETE FROM carti WHERE titlu = :titlu", ("titlu", title));
     }
 
-    private int CountTitle(string title) => _catalog.Search(null).Count(b => b.Title == title);
+    private async Task<int> CountTitle(string title) => (await _catalog.SearchAsync(null)).Count(b => b.Title == title);
 
     [DbFact]
     public void GetPublishersAndAuthors_ReadTheLists()
@@ -55,7 +55,7 @@ public class BookRepositoryTests
     }
 
     [DbFact]
-    public void Add_WritesTheBookAuthorsAndCopies()
+    public async Task Add_WritesTheBookAuthorsAndCopies()
     {
         string title = UniqueTitle();
         try
@@ -65,13 +65,13 @@ public class BookRepositoryTests
             // codurile continua dupa BIB-0056, ultimul din datele initiale
             Assert.Equal(["BIB-0057", "BIB-0058", "BIB-0059"], result.InventoryCodes);
 
-            CatalogItem item = Assert.Single(_catalog.Search(title));
+            CatalogItem item = Assert.Single(await _catalog.SearchAsync(title));
             Assert.Equal(result.BookId, item.BookId);
             Assert.Equal("Dan Popa, Mihaela Ionescu", item.Authors);   // in ordinea aleasa
             Assert.Equal("Baze de date", item.Domain);
             Assert.Equal(3, item.Available);
 
-            var copies = _catalog.GetCopies(result.BookId);
+            var copies = await _catalog.GetCopiesAsync(result.BookId);
             Assert.All(copies, c =>
             {
                 Assert.Equal(CopyState.New, c.State);
@@ -86,7 +86,7 @@ public class BookRepositoryTests
     }
 
     [DbFact]
-    public void Add_MissingAuthor_RollsBackEverything()
+    public async Task Add_MissingAuthor_RollsBackEverything()
     {
         string title = UniqueTitle();
         try
@@ -98,7 +98,7 @@ public class BookRepositoryTests
             Assert.Equal(24381, ex.Number);                       // ORA-24381: error(s) in array DML
             Assert.Equal(2291, DatabaseErrors.OracleCode(ex));     // eroarea liniei 2 din tablou
             Assert.Equal("Unul dintre autorii aleși nu există.", DatabaseErrors.Describe(ex));
-            Assert.Equal(0, CountTitle(title));   // ROLLBACK: nici cartea nu a ramas
+            Assert.Equal(0, await CountTitle(title));   // ROLLBACK: nici cartea nu a ramas
         }
         finally
         {
@@ -107,7 +107,7 @@ public class BookRepositoryTests
     }
 
     [DbFact]
-    public void Add_DuplicateIsbn_IsRejected()
+    public async Task Add_DuplicateIsbn_IsRejected()
     {
         string title = UniqueTitle();
         try
@@ -118,7 +118,7 @@ public class BookRepositoryTests
             var ex = Assert.Throws<OracleException>(() => _books.Add(book));
 
             Assert.Equal("Există deja o carte cu acest ISBN.", DatabaseErrors.Describe(ex));
-            Assert.Equal(0, CountTitle(title));
+            Assert.Equal(0, await CountTitle(title));
         }
         finally
         {

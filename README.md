@@ -27,6 +27,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | `etapa-08` | Tranzacții: o carte nouă, cu autori și exemplare | [08-tranzactii](docs/08-tranzactii.md) | publicată |
 | `etapa-09` | Fișa cititorului: master–detaliu și penalități | [09-fisa-cititorului](docs/09-fisa-cititorului.md) | publicată |
 | `etapa-10` | Rapoarte și grafice desenate cu GDI+ | [10-rapoarte](docs/10-rapoarte.md) | publicată |
+| `etapa-11` | Programare asincronă: o interfață care nu îngheață | [11-programare-asincrona](docs/11-programare-asincrona.md) | publicată |
 
 ## Ce trebuie instalat
 

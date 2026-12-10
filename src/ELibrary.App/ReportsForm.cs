@@ -13,6 +13,7 @@ public partial class ReportsForm : Form
 {
     private readonly ReportRepository _reports;
     private IReadOnlyList<MonthlyReport> _months = [];
+    private readonly LatestOperation _load = new();   // o perioada noua anuleaza citirea celei vechi
 
     /// <summary>Seriile care se pot desena: numele si valoarea din fiecare luna.</summary>
     private static readonly (string Name, Func<MonthlyReport, double> Value, string Format)[] Series =
@@ -32,26 +33,36 @@ public partial class ReportsForm : Form
         seriesComboBox.SelectedIndex = 0;
     }
 
-    private void ReportsForm_Load(object sender, EventArgs e)
+    private async void ReportsForm_Load(object sender, EventArgs e)
     {
+        summaryLabel.Text = "Se încarcă...";
         try
         {
-            periodComboBox.DataSource = ReportPeriod.Options(DateTime.Today, _reports.GetYears());
-            LoadReport();
+            periodComboBox.DataSource = ReportPeriod.Options(DateTime.Today, await _reports.GetYearsAsync(_load.Start()));
+        }
+        catch (OperationCanceledException)
+        {
+            return;
         }
         catch (Exception ex)
         {
             summaryLabel.Text = "Eroare: " + DatabaseErrors.Describe(ex);
+            return;
         }
+        await LoadReportAsync();
     }
 
-    private void LoadReport()
+    private async Task LoadReportAsync()
     {
         if (periodComboBox.SelectedItem is not ReportPeriod period) return;
-        Cursor = Cursors.WaitCursor;
+        CancellationToken token = _load.Start();
+        summaryLabel.Text = $"Se încarcă raportul: {period.Name}...";
+        exportButton.Enabled = false;   // nu salvam un raport pe jumatate incarcat
+        Cursor = Cursors.AppStarting;
         try
         {
-            _months = _reports.GetMonthlyReport(period.FromMonth, period.ToMonth);
+            _months = await _reports.GetMonthlyReportAsync(period.FromMonth, period.ToMonth, token);
+            token.ThrowIfCancellationRequested();
             reportBindingSource.DataSource = _months;
             summaryLabel.Text = $"{period.Name}: " +
                 $"{RomanianText.Count(_months.Sum(m => m.Loans), "împrumut", "împrumuturi")}, " +
@@ -59,14 +70,16 @@ public partial class ReportsForm : Form
                 $"penalități emise {_months.Sum(m => m.PenaltiesIssued):N2} lei, încasate {_months.Sum(m => m.PenaltiesCollected):N2} lei";
             UpdateChart();
         }
+        catch (OperationCanceledException)
+        {
+            return;   // alta perioada aleasa intre timp, sau fereastra inchisa
+        }
         catch (Exception ex)
         {
             summaryLabel.Text = "Eroare: " + DatabaseErrors.Describe(ex);
         }
-        finally
-        {
-            Cursor = Cursors.Default;
-        }
+        exportButton.Enabled = true;
+        Cursor = Cursors.Default;
     }
 
     // graficul arata seria aleasa, pentru lunile din tabel
@@ -78,7 +91,9 @@ public partial class ReportsForm : Form
         chart.SetData(MonthlyReport.ChartLabels(_months), _months.Select(series.Value).ToList());
     }
 
-    private void periodComboBox_SelectionChangeCommitted(object sender, EventArgs e) => LoadReport();
+    private async void periodComboBox_SelectionChangeCommitted(object sender, EventArgs e) => await LoadReportAsync();
+
+    private void ReportsForm_FormClosed(object sender, FormClosedEventArgs e) => _load.Dispose();
 
     private void seriesComboBox_SelectionChangeCommitted(object sender, EventArgs e) => UpdateChart();
 

@@ -16,7 +16,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
 - [x] `etapa-08` – Tranzacții: o carte nouă, cu autori și exemplare
 - [x] `etapa-09` – Fișa cititorului: master–detaliu și penalități
 - [x] `etapa-10` – Rapoarte și grafice desenate cu GDI+
-- [ ] `etapa-11` – Programare asincronă: o interfață care nu îngheață
+- [x] `etapa-11` – Programare asincronă: o interfață care nu îngheață
 - [ ] `etapa-12` – Autentificare și roluri
 - [ ] `etapa-13` – Livrarea aplicației: jurnal, erori, publicare
 - [ ] `etapa-14` – Predarea proiectului
@@ -60,6 +60,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
     - conturile aplicației din Lucrarea 12.
 14. **Ritmul:** cap-coadă, cu commit, tag, push, release și catalog la fiecare etapă. Titularul verifică la final.
 15. **Cultura aplicației** este fixată la `ro-RO` (`AppCulture`, Lucrarea 5): numerele, datele și ordonarea arată la fel pe orice calculator, indiferent de setările Windows. Ferestrele de lucru (catalogul, cititorii...) sunt nemodale și se deschid o singură dată (`MainForm.ShowSingle`); formularele de editare sunt modale.
+16. **Asincronismul (Lucrarea 11):** citirile din ferestrele de căutare și răsfoire (catalog, rapoarte, fereastra principală, conexiunea) sunt asincrone și se pot anula (`LatestOperation`: ultima cerere câștigă). Variantele asincrone le înlocuiesc pe cele sincrone, ca să nu dublăm SQL-ul. `ELibrary.Data` folosește `ConfigureAwait(false)`; ferestrele nu. Formularele modale de editare și listele mici (cititori, împrumuturi) rămân sincrone.
 
 ## Corecturi și note
 

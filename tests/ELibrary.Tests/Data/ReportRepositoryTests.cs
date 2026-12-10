@@ -11,18 +11,18 @@ public class ReportRepositoryTests
     private readonly ReportRepository _reports = new(TestDatabase.Factory);
 
     [DbFact]
-    public void MonthlyReport_AllMonths_MatchTheLoans()
+    public async Task MonthlyReport_AllMonths_MatchTheLoans()
     {
-        var months = _reports.GetMonthlyReport();
+        var months = await _reports.GetMonthlyReportAsync();
 
         Assert.Equal(188, months.Sum(m => m.Loans));          // toate imprumuturile din baza
         Assert.Equal(months.OrderBy(m => m.Month).Select(m => m.Month), months.Select(m => m.Month));
     }
 
     [DbFact]
-    public void MonthlyReport_PenaltiesIssued_EqualThePenaltiesTable()
+    public async Task MonthlyReport_PenaltiesIssued_EqualThePenaltiesTable()
     {
-        var months = _reports.GetMonthlyReport();
+        var months = await _reports.GetMonthlyReportAsync();
         var cards = new ReaderCardRepository(TestDatabase.Factory);
         decimal fromCards = Enumerable.Range(1, 18).SelectMany(cards.GetPenalties).Sum(p => p.Amount);
 
@@ -30,24 +30,24 @@ public class ReportRepositoryTests
     }
 
     [DbFact]
-    public void MonthlyReport_Period_IncludesBothEnds()
+    public async Task MonthlyReport_Period_IncludesBothEnds()
     {
-        var all = _reports.GetMonthlyReport();
+        var all = await _reports.GetMonthlyReportAsync();
         string first = all[0].Month, third = all[2].Month;
 
-        var period = _reports.GetMonthlyReport(first, third);
+        var period = await _reports.GetMonthlyReportAsync(first, third);
 
         Assert.Equal([first, all[1].Month, third], period.Select(m => m.Month));
     }
 
     [DbFact]
-    public void Years_AndPeriodOptions()
+    public async Task Years_AndPeriodOptions()
     {
-        IReadOnlyList<int> years = _reports.GetYears();
+        IReadOnlyList<int> years = await _reports.GetYearsAsync();
         Assert.Equal(years.Order(), years);
 
         var options = ReportPeriod.Options(DateTime.Today, years);
-        var lastYear = _reports.GetMonthlyReport(options[0].FromMonth, options[0].ToMonth);
+        var lastYear = await _reports.GetMonthlyReportAsync(options[0].FromMonth, options[0].ToMonth);
         Assert.InRange(lastYear.Count, 1, 12);
     }
 }

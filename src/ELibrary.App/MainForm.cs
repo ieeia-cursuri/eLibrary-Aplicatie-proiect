@@ -18,20 +18,20 @@ public partial class MainForm : Form
     }
 
     // dupa afisarea ferestrei verificam conexiunea si o aratam in bara de stare
-    private void MainForm_Shown(object sender, EventArgs e)
+    // (asincron: meniul se poate folosi cat timp se deschide prima conexiune)
+    private async void MainForm_Shown(object sender, EventArgs e)
     {
-        CheckConnection();
+        await CheckConnectionAsync();
     }
 
-    private void CheckConnection()
+    private async Task CheckConnectionAsync()
     {
         statusLabel.Text = "Conectare la baza de date...";
         statusLabel.ForeColor = SystemColors.ControlText;
-        Cursor = Cursors.WaitCursor;
-        Refresh();   // redeseneaza acum, inainte de operatia care blocheaza fereastra
+        Cursor = Cursors.AppStarting;
         try
         {
-            DatabaseInfo info = DatabaseInfo.Read(_database);
+            DatabaseInfo info = await DatabaseInfo.ReadAsync(_database);
             statusLabel.Text = $"Conectat: {info.User}@{info.Service} · Oracle {info.ServerVersion} · {info.BookCount} cărți în catalog";
         }
         catch (Exception ex)

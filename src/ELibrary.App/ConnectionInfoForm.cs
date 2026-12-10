@@ -16,24 +16,25 @@ public partial class ConnectionInfoForm : Form
         _database = database;
     }
 
-    private void ConnectionInfoForm_Load(object sender, EventArgs e)
+    private async void ConnectionInfoForm_Load(object sender, EventArgs e)
     {
-        ShowInfo();
+        await ShowInfoAsync();
     }
 
-    private void retryButton_Click(object sender, EventArgs e)
+    private async void retryButton_Click(object sender, EventArgs e)
     {
-        ShowInfo();
+        await ShowInfoAsync();
     }
 
-    private void ShowInfo()
+    private async Task ShowInfoAsync()
     {
         infoListView.Items.Clear();
         AddRow("Șirul de conexiune", _database.SafeDescription());
         Cursor = Cursors.WaitCursor;
+        retryButton.Enabled = false;   // un singur test de conexiune odata
         try
         {
-            DatabaseInfo info = DatabaseInfo.Read(_database);
+            DatabaseInfo info = await DatabaseInfo.ReadAsync(_database);
             AddRow("Serverul Oracle", info.ServerVersion);
             AddRow("Gazda serverului", info.Host);
             AddRow("Serviciul", info.Service);
@@ -48,6 +49,7 @@ public partial class ConnectionInfoForm : Form
         finally
         {
             Cursor = Cursors.Default;
+            retryButton.Enabled = true;
         }
     }
 

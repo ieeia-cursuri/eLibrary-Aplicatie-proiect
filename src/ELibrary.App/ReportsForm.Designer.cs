@@ -249,6 +249,7 @@ partial class ReportsForm
         StartPosition = FormStartPosition.CenterParent;
         Text = "Rapoarte – activitatea lunară";
         Load += ReportsForm_Load;
+        FormClosed += ReportsForm_FormClosed;
         filterPanel.ResumeLayout(false);
         filterPanel.PerformLayout();
         splitContainer.Panel1.ResumeLayout(false);

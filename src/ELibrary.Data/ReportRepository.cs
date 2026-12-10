@@ -10,9 +10,10 @@ public class ReportRepository(ConnectionFactory database)
     /// Lunile din intervalul dat (inclusiv capetele), in ordine cronologica. Lunile au forma
     /// "YYYY-MM", deci comparatia ca text da aceeasi ordine ca a datelor.
     /// </summary>
-    public IReadOnlyList<MonthlyReport> GetMonthlyReport(string? fromMonth = null, string? toMonth = null)
+    public async Task<IReadOnlyList<MonthlyReport>> GetMonthlyReportAsync(string? fromMonth = null, string? toMonth = null,
+                                                                          CancellationToken cancellationToken = default)
     {
-        using OracleConnection connection = database.Open();
+        using OracleConnection connection = await database.OpenAsync(cancellationToken).ConfigureAwait(false);
         using OracleCommand command = connection.CreateCommand();
         command.BindByName = true;
         command.CommandText = """
@@ -26,8 +27,8 @@ public class ReportRepository(ConnectionFactory database)
         command.Parameters.Add("la", OracleDbType.Varchar2).Value = toMonth.DbValue();
 
         var months = new List<MonthlyReport>();
-        using OracleDataReader reader = command.ExecuteReader();
-        while (reader.Read())
+        using var reader = (OracleDataReader)await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
+        while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
         {
             months.Add(new MonthlyReport(
                 reader.GetString("luna"),
@@ -41,14 +42,14 @@ public class ReportRepository(ConnectionFactory database)
     }
 
     /// <summary>Anii pentru care exista date, pentru lista perioadelor.</summary>
-    public IReadOnlyList<int> GetYears()
+    public async Task<IReadOnlyList<int>> GetYearsAsync(CancellationToken cancellationToken = default)
     {
-        using OracleConnection connection = database.Open();
+        using OracleConnection connection = await database.OpenAsync(cancellationToken).ConfigureAwait(false);
         using OracleCommand command = connection.CreateCommand();
         command.CommandText = "SELECT DISTINCT TO_NUMBER(SUBSTR(luna, 1, 4)) AS an FROM v_raport_lunar ORDER BY an";
         var years = new List<int>();
-        using OracleDataReader reader = command.ExecuteReader();
-        while (reader.Read()) years.Add(reader.GetInt("an"));
+        using var reader = (OracleDataReader)await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
+        while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false)) years.Add(reader.GetInt("an"));
         return years;
     }
 }

@@ -17,9 +17,9 @@ public class ConnectionTests
     }
 
     [DbFact]
-    public void DatabaseInfo_ReadsUserServiceAndBookCount()
+    public async Task DatabaseInfo_ReadsUserServiceAndBookCount()
     {
-        DatabaseInfo info = DatabaseInfo.Read(TestDatabase.Factory);
+        DatabaseInfo info = await DatabaseInfo.ReadAsync(TestDatabase.Factory);
 
         Assert.Equal("BIB_6403_1", info.User);
         Assert.Equal("xepdb1", info.Service, ignoreCase: true);

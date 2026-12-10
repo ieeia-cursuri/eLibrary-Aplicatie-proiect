@@ -7,6 +7,9 @@ namespace ELibrary.Data;
 /// <summary>
 /// Depozitul catalogului: cautarea cartilor, domeniile si exemplarele unei carti.
 /// Un depozit (repository) ascunde SQL-ul: restul aplicatiei lucreaza cu obiecte.
+/// Metodele sunt asincrone (Lucrarea 11): ferestrele raman utilizabile cat timp ruleaza interogarea.
+/// ConfigureAwait(false): codul de dupa await nu trebuie sa revina pe firul ferestrei,
+/// pentru ca aici nu atingem controale.
 /// </summary>
 public class CatalogRepository(ConnectionFactory database)
 {
@@ -17,9 +20,10 @@ public class CatalogRepository(ConnectionFactory database)
     /// Cartile al caror titlu sau autor contine textul (fara diacritice, fara diferente
     /// intre litere mari si mici), optional dintr-un domeniu si din subdomeniile lui.
     /// </summary>
-    public IReadOnlyList<CatalogItem> Search(string? text, int? domainId = null)
+    public async Task<IReadOnlyList<CatalogItem>> SearchAsync(string? text, int? domainId = null,
+                                                              CancellationToken cancellationToken = default)
     {
-        using OracleConnection connection = database.Open();
+        using OracleConnection connection = await database.OpenAsync(cancellationToken).ConfigureAwait(false);
         using OracleCommand command = connection.CreateCommand();
         command.BindByName = true;   // parametrii se leaga dupa nume, nu dupa pozitie
         command.CommandText = $"""
@@ -39,8 +43,8 @@ public class CatalogRepository(ConnectionFactory database)
         command.Parameters.Add("domeniu", OracleDbType.Int32).Value = domainId.DbValue();
 
         var items = new List<CatalogItem>();
-        using OracleDataReader reader = command.ExecuteReader();
-        while (reader.Read())
+        using var reader = (OracleDataReader)await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
+        while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
         {
             items.Add(new CatalogItem(
                 BookId: reader.GetInt("pk_carte"),
@@ -57,9 +61,9 @@ public class CatalogRepository(ConnectionFactory database)
     }
 
     /// <summary>Domeniile, in ordinea arborelui (fiecare urmat de subdomeniile lui).</summary>
-    public IReadOnlyList<Domain> GetDomains()
+    public async Task<IReadOnlyList<Domain>> GetDomainsAsync(CancellationToken cancellationToken = default)
     {
-        using OracleConnection connection = database.Open();
+        using OracleConnection connection = await database.OpenAsync(cancellationToken).ConfigureAwait(false);
         using OracleCommand command = connection.CreateCommand();
         command.CommandText = """
             SELECT pk_domeniu, denumire, LEVEL AS nivel, pk_domeniu_parinte
@@ -69,8 +73,8 @@ public class CatalogRepository(ConnectionFactory database)
             ORDER  SIBLINGS BY NLSSORT(denumire, 'NLS_SORT=ROMANIAN')
             """;
         var domains = new List<Domain>();
-        using OracleDataReader reader = command.ExecuteReader();
-        while (reader.Read())
+        using var reader = (OracleDataReader)await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
+        while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
         {
             domains.Add(new Domain(
                 reader.GetInt("pk_domeniu"),
@@ -82,9 +86,9 @@ public class CatalogRepository(ConnectionFactory database)
     }
 
     /// <summary>Exemplarele unei carti, cu informatia daca sunt imprumutate acum.</summary>
-    public IReadOnlyList<Copy> GetCopies(int bookId)
+    public async Task<IReadOnlyList<Copy>> GetCopiesAsync(int bookId, CancellationToken cancellationToken = default)
     {
-        using OracleConnection connection = database.Open();
+        using OracleConnection connection = await database.OpenAsync(cancellationToken).ConfigureAwait(false);
         using OracleCommand command = connection.CreateCommand();
         command.CommandText = """
             SELECT e.pk_exemplar, e.cod_inventar, e.pk_carte, e.data_achizitie, e.pret, e.stare, e.raft,
@@ -98,8 +102,8 @@ public class CatalogRepository(ConnectionFactory database)
         command.Parameters.Add("pk_carte", OracleDbType.Int32).Value = bookId;
 
         var copies = new List<Copy>();
-        using OracleDataReader reader = command.ExecuteReader();
-        while (reader.Read())
+        using var reader = (OracleDataReader)await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
+        while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
         {
             copies.Add(new Copy
             {
