@@ -20,5 +20,10 @@ public class Copy
     /// <summary>Exemplarul se poate imprumuta acum.</summary>
     public bool IsAvailable => State.IsLendable() && !IsOnLoan;
 
+    /// <summary>Situatia exemplarului, pentru afisare: disponibil, imprumutat, indisponibil (casat).</summary>
+    public string StatusText =>
+        !State.IsLendable() ? $"indisponibil ({State.DisplayName()})" :
+        IsOnLoan ? "împrumutat" : "disponibil";
+
     public override string ToString() => InventoryCode;
 }

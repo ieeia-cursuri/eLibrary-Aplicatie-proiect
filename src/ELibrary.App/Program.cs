@@ -15,6 +15,9 @@ static class Program
         // fontul implicit (vezi https://aka.ms/applicationconfiguration)
         ApplicationConfiguration.Initialize();
 
+        // formatele romanesti pentru numere si date (79,70 lei), indiferent de setarile Windows
+        AppCulture.Apply();
+
         // configurarea: appsettings.json (+ appsettings.Local.json, variabilele ELIB_...)
         IConfiguration configuration = DatabaseConfig.Load();
         ConnectionFactory database;

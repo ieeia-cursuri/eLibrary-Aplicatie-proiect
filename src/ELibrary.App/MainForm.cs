@@ -51,6 +51,29 @@ public partial class MainForm : Form
         Close();
     }
 
+    // Catalog > Cauta carti: fereastra nemodala, deschisa o singura data
+    private void searchCatalogMenuItem_Click(object sender, EventArgs e)
+    {
+        ShowSingle(() => new CatalogForm(_database));
+    }
+
+    /// <summary>
+    /// Deschide o fereastra nemodala de tipul T. Daca exista deja una deschisa,
+    /// o aduce in fata in loc sa creeze a doua.
+    /// </summary>
+    private void ShowSingle<T>(Func<T> create) where T : Form
+    {
+        T? open = Application.OpenForms.OfType<T>().FirstOrDefault();
+        if (open is not null)
+        {
+            if (open.WindowState == FormWindowState.Minimized) open.WindowState = FormWindowState.Normal;
+            open.Activate();
+            return;
+        }
+        T form = create();
+        form.Show(this);   // Show, nu ShowDialog: putem lucra in paralel si in fereastra principala
+    }
+
     // Ajutor > Despre conexiune
     private void connectionMenuItem_Click(object sender, EventArgs e)
     {

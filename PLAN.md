@@ -10,7 +10,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
 - [x] `etapa-02` – Modelul domeniului în C#: clase, validare, teste unitare
 - [x] `etapa-03` – Conectarea la Oracle cu ODP.NET și fișierul de configurare
 - [x] `etapa-04` – Citirea datelor: comenzi, parametri, depozite
-- [ ] `etapa-05` – Fereastra catalogului: DataGridView, căutare și filtre
+- [x] `etapa-05` – Fereastra catalogului: DataGridView, căutare și filtre
 - [ ] `etapa-06` – Gestiunea cititorilor: formulare de editare și validare
 - [ ] `etapa-07` – Împrumuturi și returnări prin pachetul PL/SQL
 - [ ] `etapa-08` – Tranzacții: o carte nouă, cu autori și exemplare
@@ -59,6 +59,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
     - `oracle` pentru SYS/SYSTEM în containere;
     - conturile aplicației din Lucrarea 12.
 14. **Ritmul:** cap-coadă, cu commit, tag, push, release și catalog la fiecare etapă. Titularul verifică la final.
+15. **Cultura aplicației** este fixată la `ro-RO` (`AppCulture`, Lucrarea 5): numerele, datele și ordonarea arată la fel pe orice calculator, indiferent de setările Windows. Ferestrele de lucru (catalogul, cititorii...) sunt nemodale și se deschid o singură dată (`MainForm.ShowSingle`); formularele de editare sunt modale.
 
 ## Corecturi și note
 

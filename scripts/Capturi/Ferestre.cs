@@ -1,3 +1,4 @@
+using System.Reflection;
 using ELibrary.App;
 using ELibrary.Data;
 
@@ -16,15 +17,71 @@ static class Ferestre
 
     static ConnectionFactory Baza => new(Conexiune);
 
-    public static Form Creeaza(string nume) => nume switch
+    /// <summary>
+    /// Fereastra si, optional, ce facem in ea dupa incarcare (scriem in campuri,
+    /// alegem un rand), ca un utilizator, inainte de captura.
+    /// </summary>
+    public static (Form Form, Action<Form>? Actiune) Creeaza(string nume) => nume switch
     {
-        "principala" => new MainForm(Baza),
-        "conexiune" => new ConnectionInfoForm(Baza),
-        "conexiune-esuata" => new ConnectionInfoForm(new ConnectionFactory(
-            "User Id=bib_6403_1;Password=Bib6403_1;Data Source=localhost:1599/XEPDB1")),
+        "principala" => (new MainForm(Baza), null),
+        "conexiune" => (new ConnectionInfoForm(Baza), null),
+        "conexiune-esuata" => (new ConnectionInfoForm(new ConnectionFactory(
+            "User Id=bib_6403_1;Password=Bib6403_1;Data Source=localhost:1599/XEPDB1")), null),
+        "catalog" => (new CatalogForm(Baza), f => SelecteazaRand(f, "booksGrid", "Ion")),
+        "catalog-cautare" => (new CatalogForm(Baza), f =>
+        {
+            Gaseste<TextBox>(f, "searchTextBox").Text = "rebreanu";
+            Asteapta(1500);   // cautarea porneste dupa 300 ms de pauza
+            SelecteazaRand(f, "booksGrid", "Ion");
+        }),
+        "catalog-domeniu" => (new CatalogForm(Baza), f =>
+        {
+            var combo = Gaseste<ComboBox>(f, "domainComboBox");
+            combo.SelectedIndex = combo.FindStringExact("    Informatică");
+            Apeleaza(f, "domainComboBox_SelectionChangeCommitted");   // ca la alegerea cu mouse-ul
+            Asteapta(1500);
+        }),
         _ => throw new ArgumentException($"Fereastra necunoscuta: {nume}")
     };
 
     // cat asteptam dupa afisare, ca fereastra sa-si citeasca datele
     public static bool EsteGata(Form form, TimeSpan trecut) => trecut > TimeSpan.FromSeconds(3);
+
+    public static T Gaseste<T>(Form form, string nume) where T : Control =>
+        (T)(form.Controls.Find(nume, true).FirstOrDefault()
+            ?? throw new ArgumentException($"Controlul {nume} nu exista in {form.Name}"));
+
+    /// <summary>Selecteaza primul rand al grilei care are textul dat in prima coloana.</summary>
+    static void SelecteazaRand(Form form, string grila, string text)
+    {
+        var grid = Gaseste<DataGridView>(form, grila);
+        foreach (DataGridViewRow row in grid.Rows)
+        {
+            if (Equals(row.Cells[0].Value, text))
+            {
+                grid.CurrentCell = row.Cells[0];
+                Asteapta(800);
+                return;
+            }
+        }
+        throw new ArgumentException($"Randul '{text}' nu exista in {grila}");
+    }
+
+    /// <summary>Apeleaza un handler de eveniment privat al formularului (doar pentru capturi).</summary>
+    static void Apeleaza(Form form, string metoda)
+    {
+        var m = form.GetType().GetMethod(metoda, BindingFlags.Instance | BindingFlags.NonPublic)
+            ?? throw new ArgumentException($"Metoda {metoda} nu exista");
+        m.Invoke(form, [form, EventArgs.Empty]);
+    }
+
+    public static void Asteapta(int ms)
+    {
+        var start = DateTime.Now;
+        while ((DateTime.Now - start).TotalMilliseconds < ms)
+        {
+            Application.DoEvents();
+            Thread.Sleep(25);
+        }
+    }
 }

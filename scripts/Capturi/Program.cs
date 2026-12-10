@@ -18,14 +18,15 @@ static class Program
             return 1;
         }
         ApplicationConfiguration.Initialize();
-        Form form = Ferestre.Creeaza(args[0]);
-        Salveaza(form, args[1]);
+        AppCulture.Apply();
+        var (form, actiune) = Ferestre.Creeaza(args[0]);
+        Salveaza(form, actiune, args[1]);
         return 0;
     }
 
     // fereastra se afiseaza normal, se asteapta incarcarea datelor, apoi se copiaza
     // cu PrintWindow (inclusiv bara de titlu desenata de Windows)
-    static void Salveaza(Form form, string fisier)
+    static void Salveaza(Form form, Action<Form>? actiune, string fisier)
     {
         form.StartPosition = FormStartPosition.CenterScreen;
         form.ShowInTaskbar = false;
@@ -36,6 +37,7 @@ static class Program
             Application.DoEvents();
             Thread.Sleep(50);
         }
+        actiune?.Invoke(form);
         for (int i = 0; i < 20; i++) { Application.DoEvents(); Thread.Sleep(25); }
 
         using var bmp = new Bitmap(form.Width, form.Height);

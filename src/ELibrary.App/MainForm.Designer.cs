@@ -31,6 +31,8 @@ partial class MainForm
         menuStrip = new MenuStrip();
         fileMenu = new ToolStripMenuItem();
         exitMenuItem = new ToolStripMenuItem();
+        catalogMenu = new ToolStripMenuItem();
+        searchCatalogMenuItem = new ToolStripMenuItem();
         helpMenu = new ToolStripMenuItem();
         connectionMenuItem = new ToolStripMenuItem();
         aboutSeparator = new ToolStripSeparator();
@@ -46,7 +48,7 @@ partial class MainForm
         // 
         // menuStrip
         // 
-        menuStrip.Items.AddRange(new ToolStripItem[] { fileMenu, helpMenu });
+        menuStrip.Items.AddRange(new ToolStripItem[] { fileMenu, catalogMenu, helpMenu });
         menuStrip.Location = new Point(0, 0);
         menuStrip.Name = "menuStrip";
         menuStrip.Size = new Size(884, 24);
@@ -66,6 +68,21 @@ partial class MainForm
         exitMenuItem.Size = new Size(180, 22);
         exitMenuItem.Text = "&Ieșire";
         exitMenuItem.Click += exitMenuItem_Click;
+        //
+        // catalogMenu
+        //
+        catalogMenu.DropDownItems.AddRange(new ToolStripItem[] { searchCatalogMenuItem });
+        catalogMenu.Name = "catalogMenu";
+        catalogMenu.Size = new Size(60, 20);
+        catalogMenu.Text = "&Catalog";
+        //
+        // searchCatalogMenuItem
+        //
+        searchCatalogMenuItem.Name = "searchCatalogMenuItem";
+        searchCatalogMenuItem.ShortcutKeys = Keys.Control | Keys.F;
+        searchCatalogMenuItem.Size = new Size(200, 22);
+        searchCatalogMenuItem.Text = "&Caută cărți...";
+        searchCatalogMenuItem.Click += searchCatalogMenuItem_Click;
         // 
         // helpMenu
         // 
@@ -170,6 +187,8 @@ partial class MainForm
     private MenuStrip menuStrip;
     private ToolStripMenuItem fileMenu;
     private ToolStripMenuItem exitMenuItem;
+    private ToolStripMenuItem catalogMenu;
+    private ToolStripMenuItem searchCatalogMenuItem;
     private ToolStripMenuItem helpMenu;
     private ToolStripMenuItem connectionMenuItem;
     private ToolStripSeparator aboutSeparator;
