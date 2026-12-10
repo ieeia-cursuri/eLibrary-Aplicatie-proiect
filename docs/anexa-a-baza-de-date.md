@@ -21,8 +21,7 @@ La prima pornire, scriptul `docker/initdb/01-biblioteca.sh`:
 | `01_schema.sql` | șterge tabelele vechi (dacă există), creează cele 12 tabele, constrângerile și indecșii | structura bazei |
 | `02_date.sql` | introduce datele de lucru și face `COMMIT` | 29 de cărți, 56 de exemplare, 18 cititori, 188 de împrumuturi |
 | `03_obiecte.sql` | creează vederile, funcția, procedura, triggerele și pachetul | 4 vederi, `pkg_biblioteca` |
-
-Lucrarea 12 adaugă scriptul `04_utilizatori.sql` (conturile aplicației).
+| `04_utilizatori.sql` | creează tabela `utilizatori` și conturile de laborator (Lucrarea 12) | 4 conturi, parola `Biblioteca2026` |
 
 > [!NOTE]
 > **Fără Docker**
@@ -119,3 +118,9 @@ Fișierul: [sql/02_date.sql](../sql/02_date.sql).
 <!-- include sql/03_obiecte.sql -->
 
 Fișierul: [sql/03_obiecte.sql](../sql/03_obiecte.sql).
+
+## A.8 Scriptul `04_utilizatori.sql`
+
+<!-- include sql/04_utilizatori.sql -->
+
+Fișierul: [sql/04_utilizatori.sql](../sql/04_utilizatori.sql).

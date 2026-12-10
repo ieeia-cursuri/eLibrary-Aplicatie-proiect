@@ -45,6 +45,7 @@ partial class MainForm
         aboutMenuItem = new ToolStripMenuItem();
         statusStrip = new StatusStrip();
         statusLabel = new ToolStripStatusLabel();
+        userLabel = new ToolStripStatusLabel();
         versionLabel = new ToolStripStatusLabel();
         titleLabel = new Label();
         subtitleLabel = new Label();
@@ -163,7 +164,7 @@ partial class MainForm
         // 
         // statusStrip
         // 
-        statusStrip.Items.AddRange(new ToolStripItem[] { statusLabel, versionLabel });
+        statusStrip.Items.AddRange(new ToolStripItem[] { statusLabel, userLabel, versionLabel });
         statusStrip.Location = new Point(0, 539);
         statusStrip.Name = "statusStrip";
         statusStrip.Size = new Size(884, 22);
@@ -176,6 +177,13 @@ partial class MainForm
         statusLabel.Spring = true;
         statusLabel.Text = "Gata.";
         statusLabel.TextAlign = ContentAlignment.MiddleLeft;
+        // 
+        // userLabel
+        // 
+        userLabel.BorderSides = ToolStripStatusLabelBorderSides.Left | ToolStripStatusLabelBorderSides.Right;
+        userLabel.Name = "userLabel";
+        userLabel.Size = new Size(120, 17);
+        userLabel.Text = "utilizator";
         // 
         // versionLabel
         // 
@@ -252,6 +260,7 @@ partial class MainForm
     private ToolStripMenuItem aboutMenuItem;
     private StatusStrip statusStrip;
     private ToolStripStatusLabel statusLabel;
+    private ToolStripStatusLabel userLabel;
     private ToolStripStatusLabel versionLabel;
     private Label titleLabel;
     private Label subtitleLabel;

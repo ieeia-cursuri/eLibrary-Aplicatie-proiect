@@ -1,5 +1,6 @@
 using ELibrary.Core;
 using ELibrary.Core.Models;
+using ELibrary.Core.Security;
 using ELibrary.Data;
 
 namespace ELibrary.App;
@@ -25,6 +26,7 @@ public partial class CatalogForm : Form
         InitializeComponent();
         _database = database;
         _catalog = new CatalogRepository(database);
+        newBookButton.Visible = AppSession.Can(Permission.AddBooks);   // doar administratorul adauga carti
     }
 
     // async void: permis DOAR pentru handlerele de evenimente; tot ce urmeaza dupa await

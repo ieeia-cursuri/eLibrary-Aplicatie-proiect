@@ -21,8 +21,36 @@ static class Ferestre
     /// Fereastra si, optional, ce facem in ea dupa incarcare (scriem in campuri,
     /// alegem un rand), ca un utilizator, inainte de captura.
     /// </summary>
-    public static (Form Form, Action<Form>? Actiune) Creeaza(string nume) => nume switch
+    public static (Form Form, Action<Form>? Actiune) Creeaza(string nume)
     {
+        // ferestrele aplicatiei cer un utilizator autentificat (Lucrarea 12): ne autentificam
+        // cu un cont de laborator, ca la pornirea aplicatiei
+        Autentifica(nume.EndsWith("-bibliotecar") ? "sorin.toma" : "laura.avram");
+        return CreeazaFereastra(nume);
+    }
+
+    static void Autentifica(string utilizator)
+    {
+        var rezultat = new AuthenticationRepository(Baza).SignInAsync(utilizator, "Biblioteca2026").GetAwaiter().GetResult();
+        AppSession.SignIn(rezultat.User ?? throw new InvalidOperationException(rezultat.Message));
+    }
+
+    static (Form Form, Action<Form>? Actiune) CreeazaFereastra(string nume) => nume switch
+    {
+        "autentificare" => (new LoginForm(Baza), f =>
+        {
+            Gaseste<TextBox>(f, "userNameTextBox").Text = "sorin.toma";
+            Gaseste<TextBox>(f, "passwordTextBox").Text = "Biblioteca2026";
+        }),
+        "autentificare-eroare" => (new LoginForm(Baza), f =>
+        {
+            Gaseste<TextBox>(f, "userNameTextBox").Text = "sorin.toma";
+            Gaseste<TextBox>(f, "passwordTextBox").Text = "biblioteca2026";
+            Gaseste<Button>(f, "signInButton").PerformClick();
+            Asteapta(3000);
+        }),
+        "principala-bibliotecar" => (new MainForm(Baza), null),
+        "catalog-bibliotecar" => (new CatalogForm(Baza), f => SelecteazaRand(f, "booksGrid", "Ion")),
         "principala" => (new MainForm(Baza), null),
         "conexiune" => (new ConnectionInfoForm(Baza), null),
         "conexiune-esuata" => (new ConnectionInfoForm(new ConnectionFactory(

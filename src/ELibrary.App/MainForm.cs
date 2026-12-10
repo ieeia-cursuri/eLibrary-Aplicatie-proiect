@@ -1,3 +1,4 @@
+using ELibrary.Core.Security;
 using ELibrary.Data;
 
 namespace ELibrary.App;
@@ -15,6 +16,10 @@ public partial class MainForm : Form
         InitializeComponent();
         _database = database;
         versionLabel.Text = "versiunea " + Application.ProductVersion.Split('+')[0];
+
+        // utilizatorul autentificat si ce are voie sa vada (Lucrarea 12)
+        if (AppSession.User is SignedInUser user) userLabel.Text = $"{user.FullName} ({user.Role.DisplayName()})";
+        reportsMenu.Visible = AppSession.Can(Permission.ViewReports);
     }
 
     // dupa afisarea ferestrei verificam conexiunea si o aratam in bara de stare

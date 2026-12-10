@@ -1,5 +1,6 @@
 using ELibrary.Core;
 using ELibrary.Core.Models;
+using ELibrary.Core.Security;
 using ELibrary.Data;
 
 namespace ELibrary.App;
@@ -18,6 +19,7 @@ public partial class ReadersForm : Form
         InitializeComponent();
         _database = database;
         _readers = new ReaderRepository(database);
+        deleteButton.Visible = AppSession.Can(Permission.DeleteReaders);   // doar administratorul sterge cititori
     }
 
     private void ReadersForm_Load(object sender, EventArgs e)

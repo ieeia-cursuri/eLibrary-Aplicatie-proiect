@@ -33,6 +33,17 @@ public static class TestDatabase
         return command.ExecuteNonQuery();
     }
 
+    /// <summary>O singura valoare citita din baza de test (de exemplu, un COUNT).</summary>
+    public static object? Scalar(string sql, params (string Name, object Value)[] parameters)
+    {
+        using var connection = Factory.Open();
+        using var command = connection.CreateCommand();
+        command.BindByName = true;
+        command.CommandText = sql;
+        foreach (var (name, value) in parameters) command.Parameters.Add(name, value);
+        return command.ExecuteScalar();
+    }
+
     public const string SkipReason =
         "Nu exista baza de test: rulati tests/ruleaza.ps1 sau setati variabila " + Variable + ".";
 }

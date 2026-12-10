@@ -31,6 +31,13 @@ static class Program
             return;
         }
 
+        // autentificarea: fereastra modala, inaintea ferestrei principale (Lucrarea 12)
+        using (var login = new LoginForm(database))
+        {
+            if (login.ShowDialog() != DialogResult.OK || login.User is null) return;
+            AppSession.SignIn(login.User);
+        }
+
         Application.Run(new MainForm(database));
     }
 }
