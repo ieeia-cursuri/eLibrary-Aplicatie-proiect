@@ -20,6 +20,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | `etapa-01` | Mediul de lucru: .NET, soluția și prima fereastră | [01-mediul-de-lucru](docs/01-mediul-de-lucru.md) | publicată |
 | `etapa-02` | Modelul domeniului în C#: clase, validare, teste unitare | [02-modelul-domeniului](docs/02-modelul-domeniului.md) | publicată |
 | `etapa-03` | Conectarea la Oracle cu ODP.NET și fișierul de configurare | [03-conectarea-la-oracle](docs/03-conectarea-la-oracle.md) | publicată |
+| `etapa-04` | Citirea datelor: comenzi, parametri, depozite | [04-citirea-datelor](docs/04-citirea-datelor.md) | publicată |
 
 ## Ce trebuie instalat
 

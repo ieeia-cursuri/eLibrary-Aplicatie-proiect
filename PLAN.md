@@ -9,7 +9,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
 - [x] `etapa-01` – Mediul de lucru: .NET, soluția și prima fereastră
 - [x] `etapa-02` – Modelul domeniului în C#: clase, validare, teste unitare
 - [x] `etapa-03` – Conectarea la Oracle cu ODP.NET și fișierul de configurare
-- [ ] `etapa-04` – Citirea datelor: comenzi, parametri, depozite
+- [x] `etapa-04` – Citirea datelor: comenzi, parametri, depozite
 - [ ] `etapa-05` – Fereastra catalogului: DataGridView, căutare și filtre
 - [ ] `etapa-06` – Gestiunea cititorilor: formulare de editare și validare
 - [ ] `etapa-07` – Împrumuturi și returnări prin pachetul PL/SQL
