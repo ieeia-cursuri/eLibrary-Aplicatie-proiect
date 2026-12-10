@@ -30,8 +30,8 @@ static class Program
         form.StartPosition = FormStartPosition.CenterScreen;
         form.ShowInTaskbar = false;
         form.Show();
-        var limita = DateTime.Now.AddSeconds(15);
-        while (DateTime.Now < limita && !Ferestre.EsteGata(form))
+        var start = DateTime.Now;
+        while (DateTime.Now - start < TimeSpan.FromSeconds(20) && !Ferestre.EsteGata(form, DateTime.Now - start))
         {
             Application.DoEvents();
             Thread.Sleep(50);

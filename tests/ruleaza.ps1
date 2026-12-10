@@ -68,9 +68,10 @@ try {
 
     if ($esecuri -eq 0 -and (Test-Path "ELibrary.slnx")) {
         Write-Host "Solutia .NET (dotnet test):"
-        # testele de integrare se conecteaza la baza de test (vezi src/ELibrary.Data/Configurare.cs)
-        $env:ELIB_ConnectionStrings__Biblioteca = "User Id=bib_6403_1;Password=Bib6403_1;Data Source=//localhost:$portTest/XEPDB1"
-        if ($FaraBaza) { $env:ELIB_FARA_BAZA = "1" }
+        # testele de integrare se conecteaza la baza de test (vezi tests/ELibrary.Tests/TestDatabase.cs)
+        # (cu -FaraBaza variabila lipseste, iar testele [DbFact] sunt sarite)
+        if ($FaraBaza) { Remove-Item Env:ELIB_ConnectionStrings__Biblioteca -ErrorAction SilentlyContinue }
+        else { $env:ELIB_ConnectionStrings__Biblioteca = "User Id=bib_6403_1;Password=Bib6403_1;Data Source=localhost:$portTest/XEPDB1" }
         & dotnet test --solution ELibrary.slnx
         if ($LASTEXITCODE -ne 0) { Write-Host "  [ESEC] dotnet test" -ForegroundColor Red; $esecuri++ }
         else { Write-Host "  [OK]   dotnet test" -ForegroundColor Green }

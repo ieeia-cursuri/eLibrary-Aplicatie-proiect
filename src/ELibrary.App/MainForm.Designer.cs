@@ -32,6 +32,8 @@ partial class MainForm
         fileMenu = new ToolStripMenuItem();
         exitMenuItem = new ToolStripMenuItem();
         helpMenu = new ToolStripMenuItem();
+        connectionMenuItem = new ToolStripMenuItem();
+        aboutSeparator = new ToolStripSeparator();
         aboutMenuItem = new ToolStripMenuItem();
         statusStrip = new StatusStrip();
         statusLabel = new ToolStripStatusLabel();
@@ -67,10 +69,22 @@ partial class MainForm
         // 
         // helpMenu
         // 
-        helpMenu.DropDownItems.AddRange(new ToolStripItem[] { aboutMenuItem });
+        helpMenu.DropDownItems.AddRange(new ToolStripItem[] { connectionMenuItem, aboutSeparator, aboutMenuItem });
         helpMenu.Name = "helpMenu";
         helpMenu.Size = new Size(56, 20);
         helpMenu.Text = "&Ajutor";
+        // 
+        // connectionMenuItem
+        // 
+        connectionMenuItem.Name = "connectionMenuItem";
+        connectionMenuItem.Size = new Size(180, 22);
+        connectionMenuItem.Text = "Despre &conexiune...";
+        connectionMenuItem.Click += connectionMenuItem_Click;
+        // 
+        // aboutSeparator
+        // 
+        aboutSeparator.Name = "aboutSeparator";
+        aboutSeparator.Size = new Size(177, 6);
         // 
         // aboutMenuItem
         // 
@@ -142,6 +156,7 @@ partial class MainForm
         StartPosition = FormStartPosition.CenterScreen;
         Text = "eLibrary";
         FormClosing += MainForm_FormClosing;
+        Shown += MainForm_Shown;
         menuStrip.ResumeLayout(false);
         menuStrip.PerformLayout();
         statusStrip.ResumeLayout(false);
@@ -156,6 +171,8 @@ partial class MainForm
     private ToolStripMenuItem fileMenu;
     private ToolStripMenuItem exitMenuItem;
     private ToolStripMenuItem helpMenu;
+    private ToolStripMenuItem connectionMenuItem;
+    private ToolStripSeparator aboutSeparator;
     private ToolStripMenuItem aboutMenuItem;
     private StatusStrip statusStrip;
     private ToolStripStatusLabel statusLabel;

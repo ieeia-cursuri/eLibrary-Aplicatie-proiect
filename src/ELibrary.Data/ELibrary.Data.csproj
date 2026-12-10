@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Accesul la baza de date Oracle: conexiunea, comenzile SQL, depozitele. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>ELibrary.Data</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ODP.NET, driverul Oracle pentru .NET, scris integral in C# (nu cere Oracle Client) -->
+    <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.401" />
+    <!-- citirea configurarii din appsettings.json si din variabilele de mediu -->
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ELibrary.Core\ELibrary.Core.csproj" />
+  </ItemGroup>
+
+</Project>

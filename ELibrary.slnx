@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/ELibrary.App/ELibrary.App.csproj" />
     <Project Path="src/ELibrary.Core/ELibrary.Core.csproj" />
+    <Project Path="src/ELibrary.Data/ELibrary.Data.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/ELibrary.Tests/ELibrary.Tests.csproj" />

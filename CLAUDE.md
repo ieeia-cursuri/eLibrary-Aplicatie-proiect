@@ -29,5 +29,5 @@ Citește întâi `../CLAUDE.md` (regulile comune) și `PLAN.md` (etapele și dec
 - Concepte: `## N.k Titlu`, apoi `### Teorie`, `### În proiect`, `### Rezultat`. Răspunsurile la întrebări sunt în `<details>`.
 - Rezultatele și capturile din lecții provin din rulări reale (capturile: `scripts/Capturi`, pe baza de test).
 - `<!-- include cale -->` într-un fișier `.md` inserează fișierul în Word (filtrul `scripts/word.lua`).
-- Testele de integrare (au nevoie de Oracle) folosesc `[DbFact]`; se sar cu `ELIB_FARA_BAZA=1`.
+- Testele de integrare (au nevoie de Oracle) folosesc `[DbFact]`/`[DbTheory]` și colecția `"Baza"`; sunt sărite dacă lipsește variabila `ELIB_ConnectionStrings__Biblioteca` (o setează `tests/ruleaza.ps1`).
 - După fiecare etapă: cuprinsul din README, bifa din PLAN.md și catalogul `../_catalog/profile/README.md`.
