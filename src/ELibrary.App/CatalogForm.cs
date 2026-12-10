@@ -10,6 +10,7 @@ namespace ELibrary.App;
 /// </summary>
 public partial class CatalogForm : Form
 {
+    private readonly ConnectionFactory _database;
     private readonly CatalogRepository _catalog;
 
     // prima linie a listei de domenii: fara filtru
@@ -18,6 +19,7 @@ public partial class CatalogForm : Form
     public CatalogForm(ConnectionFactory database)
     {
         InitializeComponent();
+        _database = database;
         _catalog = new CatalogRepository(database);
     }
 
@@ -59,6 +61,24 @@ public partial class CatalogForm : Form
         {
             Cursor = Cursors.Default;
         }
+    }
+
+    // Carte noua: formular modal; dupa salvare aratam cartea in lista, cu exemplarele ei
+    private void newBookButton_Click(object sender, EventArgs e)
+    {
+        using var form = new BookEditForm(_database);
+        if (form.ShowDialog(this) != DialogResult.OK || form.Result is not NewBookResult result) return;
+
+        searchTextBox.Text = "";
+        searchTimer.Stop();               // TextChanged a pornit cronometrul: cautam acum, o singura data
+        domainComboBox.SelectedIndex = 0;
+        LoadBooks();
+        if (booksBindingSource.DataSource is IReadOnlyList<CatalogItem> books)
+        {
+            int index = books.ToList().FindIndex(b => b.BookId == result.BookId);
+            if (index >= 0) booksBindingSource.Position = index;
+        }
+        summaryLabel.Text = $"Cartea „{form.BookTitle}” a fost adăugată, cu exemplarele {string.Join(", ", result.InventoryCodes)}.";
     }
 
     // fiecare litera scrisa reporneste cronometrul: cautam doar dupa o pauza de 300 ms,

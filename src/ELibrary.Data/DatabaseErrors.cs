@@ -26,6 +26,9 @@ public static partial class DatabaseErrors
         ["FK_IMPRUMUTURI_CITITOR"] = "Cititorul are împrumuturi înregistrate și nu poate fi șters. Îl puteți marca inactiv.",
         ["FK_REZERVARI_CITITOR"] = "Cititorul are rezervări înregistrate și nu poate fi șters. Îl puteți marca inactiv.",
         ["FK_CITITORI_CATEGORIE"] = "Categoria aleasă nu există.",
+        ["UK_CARTI_ISBN"] = "Există deja o carte cu acest ISBN.",
+        ["FK_CA_AUTOR"] = "Unul dintre autorii aleși nu există.",
+        ["UK_EXEMPLARE_COD"] = "Codul de inventar este folosit deja de alt exemplar.",
     };
 
     /// <summary>
@@ -38,9 +41,18 @@ public static partial class DatabaseErrors
         int? code = null;
         for (Exception? e = ex; e != null; e = e.InnerException)
         {
-            if (e is OracleException { Number: > 0 } oracle) code = oracle.Number;
-            Match m = OraCode().Match(e.Message);
-            if (m.Success) code = int.Parse(m.Groups[1].Value);
+            if (e is OracleException { Number: > 0 } oracle)
+            {
+                // ORA-24381 ("error(s) in array DML", Lucrarea 8): codul util este al liniei care a esuat,
+                // in colectia Errors (cu ArrayBindIndex = pozitia liniei in tablou)
+                OracleError? row = oracle.Errors.Cast<OracleError>().FirstOrDefault(r => r.ArrayBindIndex >= 0);
+                code = row?.Number ?? oracle.Number;
+            }
+            else
+            {
+                Match m = OraCode().Match(e.Message);
+                if (m.Success) code = int.Parse(m.Groups[1].Value);
+            }
         }
         return code;
     }

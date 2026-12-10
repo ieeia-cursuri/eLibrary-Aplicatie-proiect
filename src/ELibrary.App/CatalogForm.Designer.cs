@@ -37,6 +37,7 @@ partial class CatalogForm
         searchTextBox = new TextBox();
         domainLabel = new Label();
         domainComboBox = new ComboBox();
+        newBookButton = new Button();
         splitContainer = new SplitContainer();
         booksGrid = new DataGridView();
         titleColumn = new DataGridViewTextBoxColumn();
@@ -70,15 +71,17 @@ partial class CatalogForm
         //
         // filterPanel
         //
-        filterPanel.ColumnCount = 4;
+        filterPanel.ColumnCount = 5;
         filterPanel.ColumnStyles.Add(new ColumnStyle());
         filterPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60F));
         filterPanel.ColumnStyles.Add(new ColumnStyle());
         filterPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
+        filterPanel.ColumnStyles.Add(new ColumnStyle());
         filterPanel.Controls.Add(searchLabel, 0, 0);
         filterPanel.Controls.Add(searchTextBox, 1, 0);
         filterPanel.Controls.Add(domainLabel, 2, 0);
         filterPanel.Controls.Add(domainComboBox, 3, 0);
+        filterPanel.Controls.Add(newBookButton, 4, 0);
         filterPanel.Dock = DockStyle.Top;
         filterPanel.Location = new Point(0, 0);
         filterPanel.Name = "filterPanel";
@@ -129,6 +132,17 @@ partial class CatalogForm
         domainComboBox.Size = new Size(285, 23);
         domainComboBox.TabIndex = 3;
         domainComboBox.SelectionChangeCommitted += domainComboBox_SelectionChangeCommitted;
+        // 
+        // newBookButton
+        // 
+        newBookButton.Anchor = AnchorStyles.Left;
+        newBookButton.Margin = new Padding(12, 3, 3, 3);
+        newBookButton.Name = "newBookButton";
+        newBookButton.Size = new Size(100, 26);
+        newBookButton.TabIndex = 4;
+        newBookButton.Text = "Carte &nouă...";
+        newBookButton.UseVisualStyleBackColor = true;
+        newBookButton.Click += newBookButton_Click;
         //
         // splitContainer
         //
@@ -358,6 +372,7 @@ partial class CatalogForm
     private TextBox searchTextBox;
     private Label domainLabel;
     private ComboBox domainComboBox;
+    private Button newBookButton;
     private SplitContainer splitContainer;
     private DataGridView booksGrid;
     private DataGridViewTextBoxColumn titleColumn;

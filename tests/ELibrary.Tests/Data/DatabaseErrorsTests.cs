@@ -51,7 +51,7 @@ public class DatabaseErrorsTests
     [Fact]
     public void Describe_UnknownConstraint_NamesIt()
     {
-        var ex = new Exception("ORA-00001: unique constraint (BIB_6403_1.UK_EXEMPLARE_COD) violated");
-        Assert.Equal("Valoarea există deja (constrângerea UK_EXEMPLARE_COD).", DatabaseErrors.Describe(ex));
+        var ex = new Exception("ORA-00001: unique constraint (BIB_6403_1.UK_DOMENII_COD) violated");
+        Assert.Equal("Valoarea există deja (constrângerea UK_DOMENII_COD).", DatabaseErrors.Describe(ex));
     }
 }

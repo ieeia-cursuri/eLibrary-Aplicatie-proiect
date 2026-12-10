@@ -75,6 +75,30 @@ static class Ferestre
         }),
         "imprumut-nou" => (new LendForm(Baza), f => AlegeCititor(f, "BIB-0007", "Zaharia Paul", false)),
         "imprumut-refuzat" => (new LendForm(Baza), f => AlegeCititor(f, "BIB-0002", "Rusu Alexandru", true)),
+        "carte-noua" => (new BookEditForm(Baza), f => CompleteazaCarte(f, salveaza: false)),
+        "carte-noua-erori" => (new BookEditForm(Baza), f =>
+        {
+            Gaseste<TextBox>(f, "yearTextBox").Text = "20x6";
+            Gaseste<TextBox>(f, "pagesTextBox").Text = "0";
+            Gaseste<Button>(f, "saveButton").PerformClick();
+            Asteapta(500);
+        }),
+        // ATENTIE: adauga cartea in baza de test (tests/ruleaza.ps1 reface baza la urmatoarea rulare)
+        "catalog-carte-adaugata" => (new CatalogForm(Baza), f =>
+        {
+            // formularul modal blocheaza apelul PerformClick: il completam dintr-un Timer,
+            // care ruleaza in bucla de mesaje a ferestrei modale
+            var timer = new System.Windows.Forms.Timer { Interval = 1500 };
+            timer.Tick += (_, _) =>
+            {
+                timer.Stop();
+                var carte = Application.OpenForms.OfType<BookEditForm>().Single();
+                CompleteazaCarte(carte, salveaza: true);
+            };
+            timer.Start();
+            Gaseste<Button>(f, "newBookButton").PerformClick();
+            Asteapta(1000);
+        }),
         _ => throw new ArgumentException($"Fereastra necunoscuta: {nume}")
     };
 
@@ -98,6 +122,34 @@ static class Ferestre
             Gaseste<Button>(form, "lendButton").PerformClick();
             Asteapta(800);
         }
+    }
+
+    /// <summary>Completeaza formularul cartii noi ca un bibliotecar.</summary>
+    static void CompleteazaCarte(Form form, bool salveaza)
+    {
+        Gaseste<TextBox>(form, "titleTextBox").Text = "Sisteme de gestiune a bazelor de date";
+        Alege(form, "publisherComboBox", "Politehnium");
+        Alege(form, "domainComboBox", "        Baze de date");
+        Gaseste<TextBox>(form, "yearTextBox").Text = "2026";
+        Gaseste<TextBox>(form, "pagesTextBox").Text = "320";
+        foreach (string autor in new[] { "Popa Dan", "Ionescu Mihaela" })
+        {
+            var lista = Gaseste<ListBox>(form, "availableListBox");
+            lista.SelectedIndex = lista.FindStringExact(autor);
+            Gaseste<Button>(form, "addAuthorButton").PerformClick();
+        }
+        Gaseste<NumericUpDown>(form, "copiesNumeric").Value = 3;
+        Gaseste<NumericUpDown>(form, "priceNumeric").Value = 64.50m;
+        Gaseste<TextBox>(form, "shelfTextBox").Text = "I2";
+        Asteapta(300);
+        if (salveaza) Gaseste<Button>(form, "saveButton").PerformClick();
+    }
+
+    static void Alege(Form form, string combo, string text)
+    {
+        var c = Gaseste<ComboBox>(form, combo);
+        c.SelectedIndex = c.FindStringExact(text);
+        if (c.SelectedIndex < 0) throw new ArgumentException($"{text} nu exista in {combo}");
     }
 
     /// <summary>Selecteaza primul rand al grilei care are textul dat in prima coloana.</summary>

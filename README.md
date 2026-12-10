@@ -24,6 +24,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | `etapa-05` | Fereastra catalogului: DataGridView, căutare și filtre | [05-fereastra-catalogului](docs/05-fereastra-catalogului.md) | publicată |
 | `etapa-06` | Gestiunea cititorilor: formulare de editare și validare | [06-gestiunea-cititorilor](docs/06-gestiunea-cititorilor.md) | publicată |
 | `etapa-07` | Împrumuturi și returnări prin pachetul PL/SQL | [07-imprumuturi](docs/07-imprumuturi.md) | publicată |
+| `etapa-08` | Tranzacții: o carte nouă, cu autori și exemplare | [08-tranzactii](docs/08-tranzactii.md) | publicată |
 
 ## Ce trebuie instalat
 
