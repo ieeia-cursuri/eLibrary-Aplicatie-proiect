@@ -35,6 +35,8 @@ partial class MainForm
         searchCatalogMenuItem = new ToolStripMenuItem();
         readersMenu = new ToolStripMenuItem();
         readersListMenuItem = new ToolStripMenuItem();
+        loansMenu = new ToolStripMenuItem();
+        currentLoansMenuItem = new ToolStripMenuItem();
         helpMenu = new ToolStripMenuItem();
         connectionMenuItem = new ToolStripMenuItem();
         aboutSeparator = new ToolStripSeparator();
@@ -50,7 +52,7 @@ partial class MainForm
         // 
         // menuStrip
         // 
-        menuStrip.Items.AddRange(new ToolStripItem[] { fileMenu, catalogMenu, readersMenu, helpMenu });
+        menuStrip.Items.AddRange(new ToolStripItem[] { fileMenu, catalogMenu, readersMenu, loansMenu, helpMenu });
         menuStrip.Location = new Point(0, 0);
         menuStrip.Name = "menuStrip";
         menuStrip.Size = new Size(884, 24);
@@ -100,6 +102,21 @@ partial class MainForm
         readersListMenuItem.Size = new Size(220, 22);
         readersListMenuItem.Text = "&Lista cititorilor...";
         readersListMenuItem.Click += readersListMenuItem_Click;
+        // 
+        // loansMenu
+        // 
+        loansMenu.DropDownItems.AddRange(new ToolStripItem[] { currentLoansMenuItem });
+        loansMenu.Name = "loansMenu";
+        loansMenu.Size = new Size(85, 20);
+        loansMenu.Text = "Î&mprumuturi";
+        // 
+        // currentLoansMenuItem
+        // 
+        currentLoansMenuItem.Name = "currentLoansMenuItem";
+        currentLoansMenuItem.ShortcutKeys = Keys.Control | Keys.I;
+        currentLoansMenuItem.Size = new Size(240, 22);
+        currentLoansMenuItem.Text = "Împrumuturi în &curs...";
+        currentLoansMenuItem.Click += currentLoansMenuItem_Click;
         // 
         // helpMenu
         // 
@@ -208,6 +225,8 @@ partial class MainForm
     private ToolStripMenuItem searchCatalogMenuItem;
     private ToolStripMenuItem readersMenu;
     private ToolStripMenuItem readersListMenuItem;
+    private ToolStripMenuItem loansMenu;
+    private ToolStripMenuItem currentLoansMenuItem;
     private ToolStripMenuItem helpMenu;
     private ToolStripMenuItem connectionMenuItem;
     private ToolStripSeparator aboutSeparator;

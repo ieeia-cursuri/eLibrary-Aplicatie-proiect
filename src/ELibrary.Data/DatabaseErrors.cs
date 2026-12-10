@@ -59,9 +59,23 @@ public static partial class DatabaseErrors
         return null;
     }
 
+    /// <summary>
+    /// Eroare ridicata de codul PL/SQL cu RAISE_APPLICATION_ERROR (codurile -20000...-20999).
+    /// Mesajul ei este scris pentru utilizator, in pachetul pkg_biblioteca.
+    /// </summary>
+    public static bool IsApplicationError(Exception ex) => OracleCode(ex) is >= 20000 and <= 20999;
+
     /// <summary>Mesajul pentru utilizator.</summary>
     public static string Describe(Exception ex)
     {
+        // ORA-20205: Împrumut refuzat: cititor inactiv.\nORA-06512: at "BIB_6403_1.PKG_BIBLIOTECA", line 30 ...
+        // pastram doar textul din PL/SQL, fara cod si fara stiva de apeluri (ORA-06512)
+        if (IsApplicationError(ex))
+        {
+            string first = Innermost(ex).Message.Split('\n')[0];
+            return Regex.Replace(first, @"^ORA-\d{5}:\s*", "").Trim();
+        }
+
         if (ConstraintName(ex) is string name && ConstraintMessages.TryGetValue(name, out string? message))
             return message;
 

@@ -19,6 +19,20 @@ public static class TestDatabase
     public static ConnectionFactory Factory => new(ConnectionString
         ?? throw new InvalidOperationException($"Lipseste variabila {Variable}."));
 
+    /// <summary>
+    /// Ruleaza direct o comanda SQL pe baza de test; o folosesc testele ca sa refaca
+    /// datele modificate (de exemplu, sa stearga un imprumut adaugat de test).
+    /// </summary>
+    public static int Execute(string sql, params (string Name, object Value)[] parameters)
+    {
+        using var connection = Factory.Open();
+        using var command = connection.CreateCommand();
+        command.BindByName = true;
+        command.CommandText = sql;
+        foreach (var (name, value) in parameters) command.Parameters.Add(name, value);
+        return command.ExecuteNonQuery();
+    }
+
     public const string SkipReason =
         "Nu exista baza de test: rulati tests/ruleaza.ps1 sau setati variabila " + Variable + ".";
 }

@@ -66,6 +66,15 @@ static class Ferestre
             Gaseste<Button>(f, "saveButton").PerformClick();
             Asteapta(1000);
         }),
+        "imprumuturi" => (new LoansForm(Baza), null),
+        "imprumuturi-prelungire" => (new LoansForm(Baza), f =>
+        {
+            SelecteazaRand(f, "loansGrid", "Popescu Andrei");
+            Gaseste<Button>(f, "extendButton").PerformClick();
+            Asteapta(800);
+        }),
+        "imprumut-nou" => (new LendForm(Baza), f => AlegeCititor(f, "BIB-0007", "Zaharia Paul", false)),
+        "imprumut-refuzat" => (new LendForm(Baza), f => AlegeCititor(f, "BIB-0002", "Rusu Alexandru", true)),
         _ => throw new ArgumentException($"Fereastra necunoscuta: {nume}")
     };
 
@@ -75,6 +84,21 @@ static class Ferestre
     public static T Gaseste<T>(Form form, string nume) where T : Control =>
         (T)(form.Controls.Find(nume, true).FirstOrDefault()
             ?? throw new ArgumentException($"Controlul {nume} nu exista in {form.Name}"));
+
+    /// <summary>Formularul de imprumut: codul, cititorul ales (ca din lista) si, optional, clic pe Imprumuta.</summary>
+    static void AlegeCititor(Form form, string cod, string cititor, bool imprumuta)
+    {
+        Gaseste<TextBox>(form, "codeTextBox").Text = cod;
+        var combo = Gaseste<ComboBox>(form, "readerComboBox");
+        combo.SelectedIndex = combo.FindStringExact(cititor);
+        Apeleaza(form, "readerComboBox_SelectionChangeCommitted");
+        Asteapta(800);
+        if (imprumuta)
+        {
+            Gaseste<Button>(form, "lendButton").PerformClick();
+            Asteapta(800);
+        }
+    }
 
     /// <summary>Selecteaza primul rand al grilei care are textul dat in prima coloana.</summary>
     static void SelecteazaRand(Form form, string grila, string text)

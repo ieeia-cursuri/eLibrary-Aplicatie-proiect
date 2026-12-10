@@ -63,6 +63,12 @@ public partial class MainForm : Form
         ShowSingle(() => new ReadersForm(_database));
     }
 
+    // Imprumuturi > Imprumuturi in curs
+    private void currentLoansMenuItem_Click(object sender, EventArgs e)
+    {
+        ShowSingle(() => new LoansForm(_database));
+    }
+
     /// <summary>
     /// Deschide o fereastra nemodala de tipul T. Daca exista deja una deschisa,
     /// o aduce in fata in loc sa creeze a doua.
