@@ -1,4 +1,4 @@
-# Anexa B. Manualul utilizatorului
+# Anexa B – Manualul utilizatorului
 
 Manualul se adresează bibliotecarilor care folosesc eLibrary 1.0.0. Nu presupune cunoștințe de programare. Capturile sunt făcute pe baza de test a proiectului.
 
