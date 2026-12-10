@@ -37,16 +37,19 @@ public partial class LoginForm : Form
             SignInResult result = await _authentication.SignInAsync(userNameTextBox.Text, passwordTextBox.Text);
             if (result.Status == SignInStatus.Success)
             {
+                AppLog.Info($"Autentificare reusita: {result.User!.UserName} ({result.User.Role.DisplayName()})");
                 User = result.User;
                 _busy = false;
                 DialogResult = DialogResult.OK;   // inchide fereastra modala
                 return;
             }
+            // numele scris, niciodata parola
+            AppLog.Log.Warning($"Autentificare esuata: '{userNameTextBox.Text.Trim()}' ({result.Status})");
             ShowError(result.Message);
         }
         catch (Exception ex)
         {
-            ShowError(DatabaseErrors.Describe(ex));
+            ShowError(AppLog.Failure(this, ex));
         }
         SetBusy(false);
         // parola gresita se scrie din nou: o stergem si mutam cursorul in ea

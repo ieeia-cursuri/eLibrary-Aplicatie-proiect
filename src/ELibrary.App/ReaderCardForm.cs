@@ -50,7 +50,7 @@ public partial class ReaderCardForm : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, DatabaseErrors.Describe(ex), "Fișa cititorului", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(this, AppLog.Failure(this, ex), "Fișa cititorului", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally
         {
@@ -126,11 +126,15 @@ public partial class ReaderCardForm : Form
                 // alt bibliotecar a incasat-o intre timp (UPDATE-ul a modificat 0 linii)
                 MessageBox.Show(this, "Penalitatea a fost deja încasată.", "Încasare", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+            else
+            {
+                AppLog.Info($"Penalitate incasata: {penalty.PenaltyId}, {penalty.Amount:0.00} lei");
+            }
             LoadCard();   // situatia cititorului se schimba: penalitati, poate imprumuta
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, DatabaseErrors.Describe(ex), "Încasare", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(this, AppLog.Failure(this, ex), "Încasare", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

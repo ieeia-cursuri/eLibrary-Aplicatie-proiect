@@ -10,7 +10,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- proiectele Windows se pot compila si pe Linux/macOS (GitHub Actions) -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <Version>0.1.0</Version>
+    <!-- versiunea livrata (Lucrarea 13): apare in bara de stare si in Proprietati > Detalii ale .exe -->
+    <Version>1.0.0</Version>
+    <!-- informatiile de depanare (numele fisierelor si numerele de linie din stiva de apeluri)
+         raman in fiecare .dll/.exe, deci si in executabilul publicat, fara fisiere .pdb separate -->
+    <DebugType>embedded</DebugType>
     <Company>Universitatea Tehnica Gheorghe Asachi din Iasi</Company>
     <Product>eLibrary</Product>
   </PropertyGroup>

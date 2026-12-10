@@ -7,6 +7,11 @@
     <RootNamespace>ELibrary.App</RootNamespace>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <!-- descrierea executabilului (Proprietati > Detalii > Descriere fisier); versiunea este in Directory.Build.props -->
+    <AssemblyTitle>eLibrary – aplicația desktop a bibliotecii universitare</AssemblyTitle>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\ELibrary.Core\ELibrary.Core.csproj" />
     <ProjectReference Include="..\ELibrary.Data\ELibrary.Data.csproj" />

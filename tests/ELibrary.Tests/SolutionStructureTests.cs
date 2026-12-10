@@ -58,6 +58,36 @@ public class SolutionStructureTests
             r => ((string?)r.Attribute("Include") ?? "").Contains("ELibrary.App"));
     }
 
+    [Fact]
+    public void App_HasVersion1_0_0()
+    {
+        // Lucrarea 13: versiunea livrata, comuna tuturor proiectelor
+        var common = XDocument.Load(RepoPaths.File("Directory.Build.props"));
+
+        Assert.Equal("1.0.0", Property(common, "Version"));
+        Assert.Equal("eLibrary", Property(common, "Product"));
+        Assert.Equal("embedded", Property(common, "DebugType"));
+    }
+
+    [Fact]
+    public void PublishProfile_MakesASingleSelfContainedExe()
+    {
+        var profile = XDocument.Load(RepoPaths.File("src/ELibrary.App/Properties/PublishProfiles/win-x64.pubxml"));
+
+        Assert.Equal("Release", Property(profile, "Configuration"));
+        Assert.Equal("win-x64", Property(profile, "RuntimeIdentifier"));
+        Assert.Equal("true", Property(profile, "SelfContained"));
+        Assert.Equal("true", Property(profile, "PublishSingleFile"));
+        Assert.Equal(@"..\..\publish\win-x64\", Property(profile, "PublishDir"));
+    }
+
+    [Fact]
+    public void PublishFolder_IsNotCommitted()
+    {
+        string[] ignored = System.IO.File.ReadAllLines(RepoPaths.File(".gitignore"));
+        Assert.Contains("publish/", ignored);
+    }
+
     // valoarea unei proprietati MSBuild (<PropertyGroup><Nume>valoare</Nume>)
     private static string? Property(XDocument project, string name) =>
         project.Descendants(name).FirstOrDefault()?.Value;

@@ -46,7 +46,7 @@ public partial class ReportsForm : Form
         }
         catch (Exception ex)
         {
-            summaryLabel.Text = "Eroare: " + DatabaseErrors.Describe(ex);
+            summaryLabel.Text = "Eroare: " + AppLog.Failure(this, ex);
             return;
         }
         await LoadReportAsync();
@@ -76,7 +76,7 @@ public partial class ReportsForm : Form
         }
         catch (Exception ex)
         {
-            summaryLabel.Text = "Eroare: " + DatabaseErrors.Describe(ex);
+            summaryLabel.Text = "Eroare: " + AppLog.Failure(this, ex);
         }
         exportButton.Enabled = true;
         Cursor = Cursors.Default;
@@ -102,7 +102,11 @@ public partial class ReportsForm : Form
     {
         saveFileDialog.FileName = $"raport-lunar-{DateTime.Today:yyyy-MM-dd}.csv";
         if (saveFileDialog.ShowDialog(this) != DialogResult.OK) return;
+        SaveCsv(saveFileDialog.FileName);
+    }
 
+    private void SaveCsv(string fileName)
+    {
         string csv = CsvWriter.Write(
             ["Luna", "Împrumuturi", "Cititori", "Returnări întârziate", "Penalități emise", "Penalități încasate"],
             _months.Select(m => new object?[] { m.Month, m.Loans, m.Readers, m.LateReturns, m.PenaltiesIssued, m.PenaltiesCollected }),
@@ -110,13 +114,15 @@ public partial class ReportsForm : Form
         try
         {
             // UTF-8 cu BOM (marcajul de la inceputul fisierului): Excel recunoaste astfel diacriticele
-            File.WriteAllText(saveFileDialog.FileName, csv, new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
-            summaryLabel.Text = $"Raportul a fost salvat în {saveFileDialog.FileName}.";
+            File.WriteAllText(fileName, csv, new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
+            summaryLabel.Text = $"Raportul a fost salvat în {fileName}.";
+            AppLog.Info($"Raport lunar salvat: {fileName}");
         }
-        catch (IOException ex)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            // de exemplu, fisierul este deschis in Excel
-            MessageBox.Show(this, "Fișierul nu a putut fi salvat: " + ex.Message, "Rapoarte",
+            // IOException: de exemplu, fisierul este deschis in Excel;
+            // UnauthorizedAccessException: folder fara drept de scriere (gasita in jurnal, Lucrarea 13)
+            MessageBox.Show(this, "Fișierul nu a putut fi salvat: " + AppLog.Failure(this, ex), "Rapoarte",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

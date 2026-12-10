@@ -41,6 +41,7 @@ partial class MainForm
         monthlyReportMenuItem = new ToolStripMenuItem();
         helpMenu = new ToolStripMenuItem();
         connectionMenuItem = new ToolStripMenuItem();
+        logMenuItem = new ToolStripMenuItem();
         aboutSeparator = new ToolStripSeparator();
         aboutMenuItem = new ToolStripMenuItem();
         statusStrip = new StatusStrip();
@@ -138,7 +139,7 @@ partial class MainForm
         // 
         // helpMenu
         // 
-        helpMenu.DropDownItems.AddRange(new ToolStripItem[] { connectionMenuItem, aboutSeparator, aboutMenuItem });
+        helpMenu.DropDownItems.AddRange(new ToolStripItem[] { connectionMenuItem, logMenuItem, aboutSeparator, aboutMenuItem });
         helpMenu.Name = "helpMenu";
         helpMenu.Size = new Size(56, 20);
         helpMenu.Text = "&Ajutor";
@@ -149,6 +150,13 @@ partial class MainForm
         connectionMenuItem.Size = new Size(180, 22);
         connectionMenuItem.Text = "Despre &conexiune...";
         connectionMenuItem.Click += connectionMenuItem_Click;
+        // 
+        // logMenuItem
+        // 
+        logMenuItem.Name = "logMenuItem";
+        logMenuItem.Size = new Size(180, 22);
+        logMenuItem.Text = "&Jurnalul aplicației...";
+        logMenuItem.Click += logMenuItem_Click;
         // 
         // aboutSeparator
         // 
@@ -256,6 +264,7 @@ partial class MainForm
     private ToolStripMenuItem monthlyReportMenuItem;
     private ToolStripMenuItem helpMenu;
     private ToolStripMenuItem connectionMenuItem;
+    private ToolStripMenuItem logMenuItem;
     private ToolStripSeparator aboutSeparator;
     private ToolStripMenuItem aboutMenuItem;
     private StatusStrip statusStrip;

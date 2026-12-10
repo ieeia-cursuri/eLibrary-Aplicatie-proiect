@@ -60,7 +60,7 @@ public partial class BookEditForm : Form
         }
         catch (Exception ex)
         {
-            errorsLabel.Text = DatabaseErrors.Describe(ex);
+            errorsLabel.Text = AppLog.Failure(this, ex);
             saveButton.Enabled = false;
         }
     }
@@ -146,11 +146,12 @@ public partial class BookEditForm : Form
         {
             Cursor = Cursors.WaitCursor;
             Result = _books.Add(book);
+            AppLog.Info($"Carte noua: {Result.BookId}, exemplarele {string.Join(", ", Result.InventoryCodes)}");
             DialogResult = DialogResult.OK;
         }
         catch (Exception ex)
         {
-            string message = DatabaseErrors.Describe(ex);
+            string message = AppLog.Failure(this, ex);
             if (DatabaseErrors.ConstraintName(ex) == "UK_CARTI_ISBN")
                 ShowErrors([new ValidationError(nameof(NewBook.Isbn), message)]);
             else

@@ -135,6 +135,7 @@ public partial class ReadersForm : Form
         try
         {
             _readers.Delete(row.Id);
+            AppLog.Info($"Cititor sters: {row.Id}");
             LoadReaders();
         }
         catch (Exception ex)
@@ -155,6 +156,6 @@ public partial class ReadersForm : Form
 
     private void ShowError(Exception ex)
     {
-        MessageBox.Show(this, DatabaseErrors.Describe(ex), "Cititori", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        MessageBox.Show(this, AppLog.Failure(this, ex), "Cititori", MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 }

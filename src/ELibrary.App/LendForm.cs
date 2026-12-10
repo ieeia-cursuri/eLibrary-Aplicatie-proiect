@@ -38,7 +38,7 @@ public partial class LendForm : Form
         }
         catch (Exception ex)
         {
-            ShowError(DatabaseErrors.Describe(ex));
+            ShowError(AppLog.Failure(this, ex));
         }
     }
 
@@ -55,7 +55,7 @@ public partial class LendForm : Form
         }
         catch (Exception ex)
         {
-            ShowError(DatabaseErrors.Describe(ex));
+            ShowError(AppLog.Failure(this, ex));
         }
     }
 
@@ -77,12 +77,13 @@ public partial class LendForm : Form
         try
         {
             _loans.Lend(codeTextBox.Text, reader.Email!, AppSession.LibrarianId);
+            AppLog.Info($"Imprumut: exemplarul {codeTextBox.Text.Trim().ToUpperInvariant()}, cititorul {reader.Id}");
             DialogResult = DialogResult.OK;
         }
         catch (Exception ex)
         {
             // regulile sunt in pachet: aratam mesajul lui (ORA-20203, ORA-20204, ORA-20205...)
-            ShowError(DatabaseErrors.Describe(ex));
+            ShowError(AppLog.Failure(this, ex));
         }
     }
 

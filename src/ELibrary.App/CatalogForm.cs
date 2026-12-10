@@ -192,7 +192,8 @@ public partial class CatalogForm : Form
 
     private void ShowError(Exception ex)
     {
-        summaryLabel.Text = "Eroare: " + DatabaseErrors.Describe(ex);
-        MessageBox.Show(this, DatabaseErrors.Describe(ex), "Catalog", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        string message = AppLog.Failure(this, ex);   // scrie eroarea in jurnal si intoarce mesajul
+        summaryLabel.Text = "Eroare: " + message;
+        MessageBox.Show(this, message, "Catalog", MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 }

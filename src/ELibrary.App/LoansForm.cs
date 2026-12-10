@@ -38,7 +38,7 @@ public partial class LoansForm : Form
         }
         catch (Exception ex)
         {
-            ShowMessage(DatabaseErrors.Describe(ex), error: true);
+            ShowMessage(AppLog.Failure(this, ex), error: true);
         }
         finally
         {
@@ -85,12 +85,13 @@ public partial class LoansForm : Form
         try
         {
             ReturnResult result = _loans.Return(loan.InventoryCode);
+            AppLog.Info($"Returnare: {result.InventoryCode}, {result.DaysLate} zile intarziere, penalitate {result.Penalty:0.00}");
             LoadLoans();
             ShowMessage(LoanTexts.Returned(result.InventoryCode, result.DaysLate, result.Penalty), error: false);
         }
         catch (Exception ex)
         {
-            ShowMessage(DatabaseErrors.Describe(ex), error: true);
+            ShowMessage(AppLog.Failure(this, ex), error: true);
         }
     }
 
@@ -100,13 +101,14 @@ public partial class LoansForm : Form
         try
         {
             DateTime due = _loans.Extend(loan.InventoryCode, 7);
+            AppLog.Info($"Prelungire: {loan.InventoryCode}, scadenta {due:yyyy-MM-dd}");
             LoadLoans(loan.InventoryCode);
             ShowMessage($"Scadența pentru {loan.InventoryCode} a fost prelungită până la {due:dd.MM.yyyy}.", error: false);
         }
         catch (Exception ex)
         {
             // de exemplu ORA-20003: cartea este rezervata de alti cititori
-            ShowMessage(DatabaseErrors.Describe(ex), error: true);
+            ShowMessage(AppLog.Failure(this, ex), error: true);
         }
     }
 

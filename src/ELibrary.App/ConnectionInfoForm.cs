@@ -44,7 +44,7 @@ public partial class ConnectionInfoForm : Form
         }
         catch (Exception ex)
         {
-            AddRow("Eroare", DatabaseErrors.Describe(ex)).ForeColor = Color.Firebrick;
+            AddRow("Eroare", AppLog.Failure(this, ex)).ForeColor = Color.Firebrick;
         }
         finally
         {

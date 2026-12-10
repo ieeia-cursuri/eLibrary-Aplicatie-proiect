@@ -15,11 +15,21 @@ static class Program
         // fontul implicit (vezi https://aka.ms/applicationconfiguration)
         ApplicationConfiguration.Initialize();
 
+        // plasa de siguranta: erorile neprinse ajung in jurnal si intr-o fereastra (Lucrarea 13)
+        ErrorHandling.Install();
+
         // formatele romanesti pentru numere si date (79,70 lei), indiferent de setarile Windows
         AppCulture.Apply();
 
         // configurarea: appsettings.json (+ appsettings.Local.json, variabilele ELIB_...)
         IConfiguration configuration = DatabaseConfig.Load();
+
+        // jurnalul: implicit in %LOCALAPPDATA%\eLibrary\jurnal; alt folder cu Jurnal:Folder
+        string? logFolder = configuration["Jurnal:Folder"];
+        if (!string.IsNullOrWhiteSpace(logFolder)) AppLog.UseDirectory(Environment.ExpandEnvironmentVariables(logFolder));
+        AppLog.Info($"Pornire eLibrary {Application.ProductVersion.Split('+')[0]} " +
+                    $"(.NET {Environment.Version}, Windows {Environment.OSVersion.Version})");
+        AppLog.Log.DeleteOldFiles();
         ConnectionFactory database;
         try
         {
@@ -27,9 +37,12 @@ static class Program
         }
         catch (InvalidOperationException ex)
         {
+            AppLog.Error("Configurare invalida", ex);
             MessageBox.Show(ex.Message, "eLibrary", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
+
+        AppLog.Info("Baza de date: " + database.SafeDescription());   // fara parola
 
         // autentificarea: fereastra modala, inaintea ferestrei principale (Lucrarea 12)
         using (var login = new LoginForm(database))
@@ -39,5 +52,6 @@ static class Program
         }
 
         Application.Run(new MainForm(database));
+        AppLog.Info("Inchidere eLibrary");
     }
 }

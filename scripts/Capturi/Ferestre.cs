@@ -25,6 +25,7 @@ static class Ferestre
     {
         // ferestrele aplicatiei cer un utilizator autentificat (Lucrarea 12): ne autentificam
         // cu un cont de laborator, ca la pornirea aplicatiei
+        AppLog.UseDirectory(Path.GetFullPath("logs"));   // jurnalul capturilor: logs/ din proiect (ignorat de Git)
         Autentifica(nume.EndsWith("-bibliotecar") ? "sorin.toma" : "laura.avram");
         return CreeazaFereastra(nume);
     }

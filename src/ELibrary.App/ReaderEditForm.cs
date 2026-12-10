@@ -47,7 +47,7 @@ public partial class ReaderEditForm : Form
         }
         catch (Exception ex)
         {
-            errorsLabel.Text = DatabaseErrors.Describe(ex);
+            errorsLabel.Text = AppLog.Failure(this, ex);
             saveButton.Enabled = false;
             return;
         }
@@ -96,16 +96,24 @@ public partial class ReaderEditForm : Form
         // 2. salvarea; baza poate refuza (de exemplu, e-mail folosit de alt cititor)
         try
         {
-            if (_reader.Id == 0) _reader.Id = _readers.Insert(_reader);
+            if (_reader.Id == 0)
+            {
+                _reader.Id = _readers.Insert(_reader);
+                AppLog.Info($"Cititor nou: {_reader.Id}");
+            }
             else if (!_readers.Update(_reader))
             {
                 errorsLabel.Text = "Cititorul nu mai există: a fost șters între timp.";
                 return;
             }
+            else
+            {
+                AppLog.Info($"Cititor modificat: {_reader.Id}");
+            }
         }
         catch (Exception ex)
         {
-            string message = DatabaseErrors.Describe(ex);
+            string message = AppLog.Failure(this, ex);
             if (DatabaseErrors.ConstraintName(ex) == "UK_CITITORI_EMAIL")
                 ShowErrors([new ValidationError(nameof(Reader.Email), message)]);
             else

@@ -51,6 +51,12 @@ powershell -ExecutionPolicy Bypass -File tests/ruleaza.ps1     # testele
 
 De la `etapa-12`, aplicația cere autentificarea. Conturile de laborator sunt în `sql/04_utilizatori.sql` și au toate parola `Biblioteca2026`: `laura.avram` (administrator), `sorin.toma` și `carmen.neagu` (bibliotecari). O bază creată înainte de `etapa-12` primește conturile după ce rulați o dată `sql/04_utilizatori.sql` (SQL Developer, F5).
 
+De la `etapa-13`, aplicația scrie un jurnal în `%LOCALAPPDATA%\eLibrary\jurnal` (meniul **Ajutor → Jurnalul aplicației...**) și se poate publica ca un singur fișier executabil, care merge fără .NET instalat:
+
+```powershell
+dotnet publish src/ELibrary.App -p:PublishProfile=win-x64   # rezultatul: publish\win-x64
+```
+
 ## Cum folosești o etapă
 
 ```powershell

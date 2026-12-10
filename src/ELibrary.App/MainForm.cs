@@ -41,7 +41,7 @@ public partial class MainForm : Form
         }
         catch (Exception ex)
         {
-            statusLabel.Text = "Neconectat: " + DatabaseErrors.Describe(ex);
+            statusLabel.Text = "Neconectat: " + AppLog.Failure(this, ex);
             statusLabel.ForeColor = Color.Firebrick;
         }
         finally
@@ -102,6 +102,13 @@ public partial class MainForm : Form
     {
         using var form = new ConnectionInfoForm(_database);
         form.ShowDialog(this);
+    }
+
+    // Ajutor > Jurnalul aplicatiei: folderul cu fisierele jurnalului, in Explorer
+    private void logMenuItem_Click(object sender, EventArgs e)
+    {
+        Directory.CreateDirectory(AppLog.Log.Directory);
+        System.Diagnostics.Process.Start("explorer.exe", AppLog.Log.Directory);
     }
 
     // Ajutor > Despre eLibrary

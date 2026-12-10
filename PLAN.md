@@ -18,7 +18,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
 - [x] `etapa-10` – Rapoarte și grafice desenate cu GDI+
 - [x] `etapa-11` – Programare asincronă: o interfață care nu îngheață
 - [x] `etapa-12` – Autentificare și roluri
-- [ ] `etapa-13` – Livrarea aplicației: jurnal, erori, publicare
+- [x] `etapa-13` – Livrarea aplicației: jurnal, erori, publicare
 - [ ] `etapa-14` – Predarea proiectului
 
 ## Decizii (2026-12-10)
@@ -62,6 +62,12 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
 15. **Cultura aplicației** este fixată la `ro-RO` (`AppCulture`, Lucrarea 5): numerele, datele și ordonarea arată la fel pe orice calculator, indiferent de setările Windows. Ferestrele de lucru (catalogul, cititorii...) sunt nemodale și se deschid o singură dată (`MainForm.ShowSingle`); formularele de editare sunt modale.
 16. **Asincronismul (Lucrarea 11):** citirile din ferestrele de căutare și răsfoire (catalog, rapoarte, fereastra principală, conexiunea) sunt asincrone și se pot anula (`LatestOperation`: ultima cerere câștigă). Variantele asincrone le înlocuiesc pe cele sincrone, ca să nu dublăm SQL-ul. `ELibrary.Data` folosește `ConfigureAwait(false)`; ferestrele nu. Formularele modale de editare și listele mici (cititori, împrumuturi) rămân sincrone.
 17. **Autentificarea (Lucrarea 12):** tabela `utilizatori` (`sql/04_utilizatori.sql`), un cont pentru fiecare bibliotecar. Parola se păstrează ca `PBKDF2-SHA256$600000$sare$hash` (`PasswordHasher`, fără dependențe noi). Același mesaj și aceeași durată pentru utilizator inexistent, parolă greșită și cont inactiv; blocare după 5 încercări greșite (deblocarea: `UPDATE` în SQL). Două roluri, `BIBLIOTECAR` și `ADMINISTRATOR`; ferestrele întreabă de permisiuni (`Roles.Granted`), nu de roluri. Rolurile se verifică doar în aplicație (un singur cont Oracle); limita este explicată în lecție. Conturile de laborator au parola `Biblioteca2026` (decizia 13).
+18. **Livrarea (Lucrarea 13):**
+    - jurnal propriu (`FileLog` în `ELibrary.Core`, fără dependențe): un fișier pe zi în `%LOCALAPPDATA%\eLibrary\jurnal`, păstrat 30 de zile; alt folder cu `Jurnal:Folder`. Refuzurile `ORA-20xxx` sunt informații, celelalte erori tratate sunt avertismente cu stiva de apeluri; fără parole și fără emailuri;
+    - plasa de siguranță (`ErrorHandling`: `ThreadException`, `UnhandledException`, `UnobservedTaskException`) și fereastra `ErrorForm`;
+    - versiunea 1.0.0 și `DebugType embedded` în `Directory.Build.props` (stiva are numere de linie și în aplicația publicată);
+    - publicarea prin profilul `win-x64.pubxml`: autonomă, un singur fișier comprimat (aproximativ 55 MB), cu `appsettings.json` lângă `.exe`. Folderul `publish/` nu se comite;
+    - instrumentul de capturi scrie jurnalul în `logs/` din repo (ignorat), nu în profilul utilizatorului. Captura `13-eroare.png` arată greșeala reală din `ReportsForm.SaveCsv` (lipsea `UnauthorizedAccessException`), făcută înainte de corectură.
 
 ## Corecturi și note
 
