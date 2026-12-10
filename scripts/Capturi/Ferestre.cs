@@ -106,6 +106,15 @@ static class Ferestre
             tab.SelectedIndex = 1;
             Asteapta(500);
         }),
+        "rapoarte" => (new ReportsForm(Baza), f => SelecteazaRand(f, "reportGrid", "martie 2026")),
+        "rapoarte-penalitati" => (new ReportsForm(Baza), f =>
+        {
+            Alege(f, "periodComboBox", "Tot istoricul");
+            Apeleaza(f, "periodComboBox_SelectionChangeCommitted");
+            Alege(f, "seriesComboBox", "Penalități emise (lei)");
+            Apeleaza(f, "seriesComboBox_SelectionChangeCommitted");
+            Asteapta(500);
+        }),
         _ => throw new ArgumentException($"Fereastra necunoscuta: {nume}")
     };
 

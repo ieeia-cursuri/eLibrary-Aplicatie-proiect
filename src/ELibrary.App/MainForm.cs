@@ -69,6 +69,12 @@ public partial class MainForm : Form
         ShowSingle(() => new LoansForm(_database));
     }
 
+    // Rapoarte > Activitatea lunara
+    private void monthlyReportMenuItem_Click(object sender, EventArgs e)
+    {
+        ShowSingle(() => new ReportsForm(_database));
+    }
+
     /// <summary>
     /// Deschide o fereastra nemodala de tipul T. Daca exista deja una deschisa,
     /// o aduce in fata in loc sa creeze a doua.

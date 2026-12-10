@@ -37,6 +37,8 @@ partial class MainForm
         readersListMenuItem = new ToolStripMenuItem();
         loansMenu = new ToolStripMenuItem();
         currentLoansMenuItem = new ToolStripMenuItem();
+        reportsMenu = new ToolStripMenuItem();
+        monthlyReportMenuItem = new ToolStripMenuItem();
         helpMenu = new ToolStripMenuItem();
         connectionMenuItem = new ToolStripMenuItem();
         aboutSeparator = new ToolStripSeparator();
@@ -52,7 +54,7 @@ partial class MainForm
         // 
         // menuStrip
         // 
-        menuStrip.Items.AddRange(new ToolStripItem[] { fileMenu, catalogMenu, readersMenu, loansMenu, helpMenu });
+        menuStrip.Items.AddRange(new ToolStripItem[] { fileMenu, catalogMenu, readersMenu, loansMenu, reportsMenu, helpMenu });
         menuStrip.Location = new Point(0, 0);
         menuStrip.Name = "menuStrip";
         menuStrip.Size = new Size(884, 24);
@@ -117,6 +119,21 @@ partial class MainForm
         currentLoansMenuItem.Size = new Size(240, 22);
         currentLoansMenuItem.Text = "Împrumuturi în &curs...";
         currentLoansMenuItem.Click += currentLoansMenuItem_Click;
+        // 
+        // reportsMenu
+        // 
+        reportsMenu.DropDownItems.AddRange(new ToolStripItem[] { monthlyReportMenuItem });
+        reportsMenu.Name = "reportsMenu";
+        reportsMenu.Size = new Size(66, 20);
+        reportsMenu.Text = "&Rapoarte";
+        // 
+        // monthlyReportMenuItem
+        // 
+        monthlyReportMenuItem.Name = "monthlyReportMenuItem";
+        monthlyReportMenuItem.ShortcutKeys = Keys.Control | Keys.R;
+        monthlyReportMenuItem.Size = new Size(240, 22);
+        monthlyReportMenuItem.Text = "Activitatea &lunară...";
+        monthlyReportMenuItem.Click += monthlyReportMenuItem_Click;
         // 
         // helpMenu
         // 
@@ -227,6 +244,8 @@ partial class MainForm
     private ToolStripMenuItem readersListMenuItem;
     private ToolStripMenuItem loansMenu;
     private ToolStripMenuItem currentLoansMenuItem;
+    private ToolStripMenuItem reportsMenu;
+    private ToolStripMenuItem monthlyReportMenuItem;
     private ToolStripMenuItem helpMenu;
     private ToolStripMenuItem connectionMenuItem;
     private ToolStripSeparator aboutSeparator;

@@ -15,7 +15,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
 - [x] `etapa-07` – Împrumuturi și returnări prin pachetul PL/SQL
 - [x] `etapa-08` – Tranzacții: o carte nouă, cu autori și exemplare
 - [x] `etapa-09` – Fișa cititorului: master–detaliu și penalități
-- [ ] `etapa-10` – Rapoarte și grafice desenate cu GDI+
+- [x] `etapa-10` – Rapoarte și grafice desenate cu GDI+
 - [ ] `etapa-11` – Programare asincronă: o interfață care nu îngheață
 - [ ] `etapa-12` – Autentificare și roluri
 - [ ] `etapa-13` – Livrarea aplicației: jurnal, erori, publicare
