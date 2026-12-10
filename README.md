@@ -28,6 +28,9 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | `etapa-09` | Fișa cititorului: master–detaliu și penalități | [09-fisa-cititorului](docs/09-fisa-cititorului.md) | publicată |
 | `etapa-10` | Rapoarte și grafice desenate cu GDI+ | [10-rapoarte](docs/10-rapoarte.md) | publicată |
 | `etapa-11` | Programare asincronă: o interfață care nu îngheață | [11-programare-asincrona](docs/11-programare-asincrona.md) | publicată |
+| `etapa-12` | Autentificare și roluri | [12-autentificare](docs/12-autentificare.md) | publicată |
+| `etapa-13` | Livrarea aplicației: jurnal, erori, publicare | [13-livrare](docs/13-livrare.md) | publicată |
+| `etapa-14` | Predarea proiectului | [14-predarea-proiectului](docs/14-predarea-proiectului.md) · [Anexa B](docs/anexa-b-manual-utilizare.md) | publicată |
 
 ## Ce trebuie instalat
 
@@ -55,6 +58,12 @@ De la `etapa-13`, aplicația scrie un jurnal în `%LOCALAPPDATA%\eLibrary\jurnal
 
 ```powershell
 dotnet publish src/ELibrary.App -p:PublishProfile=win-x64   # rezultatul: publish\win-x64
+```
+
+De la `etapa-14`, pachetul de livrare (testele, publicarea și arhiva `publish\eLibrary-<versiune>-win-x64.zip`) se creează cu un singur script. Manualul utilizatorului este Anexa B, iar istoricul versiunilor este în [`CHANGELOG.md`](CHANGELOG.md):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/livrare.ps1
 ```
 
 ## Cum folosești o etapă

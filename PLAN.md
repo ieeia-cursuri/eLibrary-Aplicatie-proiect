@@ -19,7 +19,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
 - [x] `etapa-11` – Programare asincronă: o interfață care nu îngheață
 - [x] `etapa-12` – Autentificare și roluri
 - [x] `etapa-13` – Livrarea aplicației: jurnal, erori, publicare
-- [ ] `etapa-14` – Predarea proiectului
+- [x] `etapa-14` – Predarea proiectului
 
 ## Decizii (2026-12-10)
 
@@ -68,7 +68,14 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
     - versiunea 1.0.0 și `DebugType embedded` în `Directory.Build.props` (stiva are numere de linie și în aplicația publicată);
     - publicarea prin profilul `win-x64.pubxml`: autonomă, un singur fișier comprimat (aproximativ 55 MB), cu `appsettings.json` lângă `.exe`. Folderul `publish/` nu se comite;
     - instrumentul de capturi scrie jurnalul în `logs/` din repo (ignorat), nu în profilul utilizatorului. Captura `13-eroare.png` arată greșeala reală din `ReportsForm.SaveCsv` (lipsea `UnauthorizedAccessException`), făcută înainte de corectură.
+19. **Predarea (Lucrarea 14):** aplicația rămâne la versiunea 1.0.0; etapa adaugă doar documente și scriptul de livrare.
+    - manualul utilizatorului este Anexa B (`docs/anexa-b-manual-utilizare.md`), cu capturi proprii (`docs/img/b-*.png`), refăcute pe aplicația finală;
+    - `CHANGELOG.md` în formatul Keep a Changelog; prima versiune din el trebuie să fie cea din `Directory.Build.props` (test);
+    - `scripts/livrare.ps1`: versiunea și istoricul → toate testele → `dotnet publish` → `publish/eLibrary-<versiune>-win-x64.zip`, cu fișierele numite explicit (fără `appsettings.Local.json`) și `scripts/livrare/CITESTE.txt`. Arhiva nu se comite și nu se atașează la release (release-urile au doar documentul Word, regula comună);
+    - testele documentației (`DeliveryTests`): figurile există, lecțiile au capitolele obligatorii, manualul descrie fiecare meniu;
+    - „Lucrează singur” din ultima lucrare propune extinderi (versiunea 1.1.0), fără un tag-soluție.
 
 ## Corecturi și note
 
 - Lucrarea 0 spune că proiectul de teste apare în Lucrarea 1, iar `Core` în Lucrarea 2: așa a rămas. Primele teste (Lucrarea 1) verifică structura soluției, pentru că încă nu există cod testabil în afara ferestrelor.
+- La tag-urile `etapa-12` și `etapa-13`, cuprinsul din `README.md` nu are rândurile acestor etape (o scăpare la publicare). Rândurile apar de la `etapa-14`; lecțiile și documentul Word ale etapelor erau complete.

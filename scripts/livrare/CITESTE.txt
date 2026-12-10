@@ -1,0 +1,23 @@
+eLibrary – aplicația desktop a bibliotecii universitare
+========================================================
+
+Conținutul pachetului
+  ELibrary.App.exe   aplicația (nu are nevoie de .NET instalat)
+  appsettings.json   adresa bazei de date Oracle
+  CHANGELOG.md       istoricul versiunilor
+  CITESTE.txt        acest fișier
+
+Instalarea
+  1. Dezarhivați pachetul într-un folder, de exemplu C:\eLibrary.
+  2. Deschideți appsettings.json în Notepad și înlocuiți localhost:1523/XEPDB1
+     cu adresa serverului Oracle al bibliotecii (o primiți de la administratorul
+     bazei de date). Dacă este nevoie, schimbați și utilizatorul și parola contului Oracle.
+  3. Porniți ELibrary.App.exe și autentificați-vă cu contul primit.
+
+Cerințe: Windows 10 sau 11, pe 64 de biți; acces în rețea la serverul Oracle.
+
+Jurnalul aplicației: %LOCALAPPDATA%\eLibrary\jurnal (meniul Ajutor → Jurnalul aplicației...).
+La o eroare neprevăzută, trimiteți administratorului fișierul jurnalului din ziua respectivă.
+
+Manualul utilizatorului: Anexa B a îndrumarului,
+https://github.com/ieeia-cursuri/eLibrary-Aplicatie-proiect
