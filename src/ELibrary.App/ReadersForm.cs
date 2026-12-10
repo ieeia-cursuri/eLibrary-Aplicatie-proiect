@@ -10,11 +10,13 @@ namespace ELibrary.App;
 /// </summary>
 public partial class ReadersForm : Form
 {
+    private readonly ConnectionFactory _database;
     private readonly ReaderRepository _readers;
 
     public ReadersForm(ConnectionFactory database)
     {
         InitializeComponent();
+        _database = database;
         _readers = new ReaderRepository(database);
     }
 
@@ -54,7 +56,7 @@ public partial class ReadersForm : Form
     // Modifica si Sterge au sens doar cand este selectat un cititor
     private void UpdateButtons()
     {
-        editButton.Enabled = deleteButton.Enabled = Selected is not null;
+        editButton.Enabled = cardButton.Enabled = deleteButton.Enabled = Selected is not null;
     }
 
     private void readersBindingSource_CurrentChanged(object sender, EventArgs e) => UpdateButtons();
@@ -105,6 +107,13 @@ public partial class ReadersForm : Form
         {
             ShowError(ex);
         }
+    }
+
+    // Fisa cititorului: fereastra nemodala; se pot deschide mai multe fise deodata
+    private void cardButton_Click(object sender, EventArgs e)
+    {
+        if (Selected is not ReaderRow row) return;
+        new ReaderCardForm(_database, row.Id).Show(this);
     }
 
     // dublu clic pe un rand = Modifica

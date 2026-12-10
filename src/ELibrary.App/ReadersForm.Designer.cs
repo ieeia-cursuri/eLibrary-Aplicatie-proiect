@@ -46,6 +46,7 @@ partial class ReadersForm
         buttonsPanel = new FlowLayoutPanel();
         addButton = new Button();
         editButton = new Button();
+        cardButton = new Button();
         deleteButton = new Button();
         summaryLabel = new Label();
         searchTimer = new System.Windows.Forms.Timer(components);
@@ -185,6 +186,7 @@ partial class ReadersForm
         //
         buttonsPanel.Controls.Add(addButton);
         buttonsPanel.Controls.Add(editButton);
+        buttonsPanel.Controls.Add(cardButton);
         buttonsPanel.Controls.Add(deleteButton);
         buttonsPanel.Controls.Add(summaryLabel);
         buttonsPanel.Dock = DockStyle.Bottom;
@@ -210,12 +212,21 @@ partial class ReadersForm
         editButton.Text = "&Modifică...";
         editButton.UseVisualStyleBackColor = true;
         editButton.Click += editButton_Click;
+        // 
+        // cardButton
+        // 
+        cardButton.Name = "cardButton";
+        cardButton.Size = new Size(100, 28);
+        cardButton.TabIndex = 2;
+        cardButton.Text = "&Fișa...";
+        cardButton.UseVisualStyleBackColor = true;
+        cardButton.Click += cardButton_Click;
         //
         // deleteButton
         //
         deleteButton.Name = "deleteButton";
         deleteButton.Size = new Size(100, 28);
-        deleteButton.TabIndex = 2;
+        deleteButton.TabIndex = 3;
         deleteButton.Text = "Ș&terge";
         deleteButton.UseVisualStyleBackColor = true;
         deleteButton.Click += deleteButton_Click;
@@ -226,7 +237,7 @@ partial class ReadersForm
         summaryLabel.AutoSize = true;
         summaryLabel.Margin = new Padding(16, 0, 3, 0);
         summaryLabel.Name = "summaryLabel";
-        summaryLabel.TabIndex = 3;
+        summaryLabel.TabIndex = 4;
         //
         // searchTimer
         //
@@ -273,6 +284,7 @@ partial class ReadersForm
     private FlowLayoutPanel buttonsPanel;
     private Button addButton;
     private Button editButton;
+    private Button cardButton;
     private Button deleteButton;
     private Label summaryLabel;
     private System.Windows.Forms.Timer searchTimer;

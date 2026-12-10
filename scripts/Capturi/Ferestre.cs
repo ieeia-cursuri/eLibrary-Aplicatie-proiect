@@ -99,6 +99,13 @@ static class Ferestre
             Gaseste<Button>(f, "newBookButton").PerformClick();
             Asteapta(1000);
         }),
+        "fisa-cititor" => (new ReaderCardForm(Baza, 1), null),
+        "fisa-penalitati" => (new ReaderCardForm(Baza, 2), f =>
+        {
+            var tab = Gaseste<TabControl>(f, "tabControl");
+            tab.SelectedIndex = 1;
+            Asteapta(500);
+        }),
         _ => throw new ArgumentException($"Fereastra necunoscuta: {nume}")
     };
 
