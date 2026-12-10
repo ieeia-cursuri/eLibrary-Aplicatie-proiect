@@ -18,6 +18,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 |----|----|----|----|
 | `etapa-00` | Introducere: aplicația, arhitectura și baza de date | [00-introducere](docs/00-introducere.md) · [Anexa A](docs/anexa-a-baza-de-date.md) | publicată |
 | `etapa-01` | Mediul de lucru: .NET, soluția și prima fereastră | [01-mediul-de-lucru](docs/01-mediul-de-lucru.md) | publicată |
+| `etapa-02` | Modelul domeniului în C#: clase, validare, teste unitare | [02-modelul-domeniului](docs/02-modelul-domeniului.md) | publicată |
 
 ## Ce trebuie instalat
 

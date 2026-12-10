@@ -7,7 +7,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
 
 - [x] `etapa-00` – Introducere: scheletul repo-ului, baza de date (Anexa A), rulatorul de teste, generatorul Word
 - [x] `etapa-01` – Mediul de lucru: .NET, soluția și prima fereastră
-- [ ] `etapa-02` – Modelul domeniului în C#: clase, validare, teste unitare
+- [x] `etapa-02` – Modelul domeniului în C#: clase, validare, teste unitare
 - [ ] `etapa-03` – Conectarea la Oracle cu ODP.NET și fișierul de configurare
 - [ ] `etapa-04` – Citirea datelor: comenzi, parametri, depozite
 - [ ] `etapa-05` – Fereastra catalogului: DataGridView, căutare și filtre
@@ -62,4 +62,4 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreun�
 
 ## Corecturi și note
 
-- Lucrarea 0 spune că proiectul de teste apare în Lucrarea 1, iar  în Lucrarea 2: așa a rămas. Primele teste (Lucrarea 1) verifică structura soluției, pentru că încă nu există cod testabil în afara ferestrelor.
+- Lucrarea 0 spune că proiectul de teste apare în Lucrarea 1, iar `Core` în Lucrarea 2: așa a rămas. Primele teste (Lucrarea 1) verifică structura soluției, pentru că încă nu există cod testabil în afara ferestrelor.

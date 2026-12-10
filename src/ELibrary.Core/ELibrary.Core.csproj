@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Modelul domeniului: clasele bibliotecii si regulile lor simple.
+       Nu depinde de ferestre si nici de baza de date. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>ELibrary.Core</RootNamespace>
+  </PropertyGroup>
+
+</Project>

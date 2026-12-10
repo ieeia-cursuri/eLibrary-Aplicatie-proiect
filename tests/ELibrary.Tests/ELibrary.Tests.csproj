@@ -15,4 +15,8 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ELibrary.Core\ELibrary.Core.csproj" />
+  </ItemGroup>
+
 </Project>

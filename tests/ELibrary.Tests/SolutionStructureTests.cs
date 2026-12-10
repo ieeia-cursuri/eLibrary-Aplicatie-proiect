@@ -18,6 +18,17 @@ public class SolutionStructureTests
     }
 
     [Fact]
+    public void Core_DependsOnNothing()
+    {
+        // modelul domeniului nu are referinte la alte proiecte si nici pachete NuGet
+        var project = XDocument.Load(RepoPaths.File("src/ELibrary.Core/ELibrary.Core.csproj"));
+
+        Assert.Equal("net10.0", Property(project, "TargetFramework"));
+        Assert.Empty(project.Descendants("ProjectReference"));
+        Assert.Empty(project.Descendants("PackageReference"));
+    }
+
+    [Fact]
     public void App_IsAWindowsFormsApplicationForDotNet10()
     {
         var project = XDocument.Load(RepoPaths.File("src/ELibrary.App/ELibrary.App.csproj"));
