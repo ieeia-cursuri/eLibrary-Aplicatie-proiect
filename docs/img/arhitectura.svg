@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#37474F"/>
+    </marker>
+  </defs>
+  <!-- utilizatorul -->
+  <rect x="20" y="40" width="150" height="110" rx="10" fill="#F1F3F5" stroke="#37474F" stroke-width="1.5"/>
+  <text x="95" y="85" text-anchor="middle" font-size="17" font-weight="bold" fill="#1E1E1E">Bibliotecarul</text>
+  <text x="95" y="110" text-anchor="middle" font-size="14" fill="#444">tastatură, mouse</text>
+  <!-- aplicatia -->
+  <rect x="230" y="25" width="220" height="140" rx="10" fill="#EAF0F8" stroke="#2F5496" stroke-width="2"/>
+  <text x="340" y="58" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3864">ELibrary.App</text>
+  <text x="340" y="82" text-anchor="middle" font-size="14" fill="#333">Windows Forms</text>
+  <text x="340" y="108" text-anchor="middle" font-size="13" fill="#555">ferestre, controale,</text>
+  <text x="340" y="126" text-anchor="middle" font-size="13" fill="#555">evenimente, mesaje</text>
+  <text x="340" y="150" text-anchor="middle" font-size="12" fill="#2F5496">stratul de prezentare</text>
+  <!-- date -->
+  <rect x="510" y="25" width="220" height="140" rx="10" fill="#EAF5EA" stroke="#2E7D32" stroke-width="2"/>
+  <text x="620" y="58" text-anchor="middle" font-size="18" font-weight="bold" fill="#1B5E20">ELibrary.Data</text>
+  <text x="620" y="82" text-anchor="middle" font-size="14" fill="#333">ODP.NET (ADO.NET)</text>
+  <text x="620" y="108" text-anchor="middle" font-size="13" fill="#555">conexiuni, comenzi SQL,</text>
+  <text x="620" y="126" text-anchor="middle" font-size="13" fill="#555">depozite, tranzacții</text>
+  <text x="620" y="150" text-anchor="middle" font-size="12" fill="#2E7D32">stratul de acces la date</text>
+  <!-- oracle -->
+  <rect x="790" y="15" width="190" height="160" rx="10" fill="#FBECEA" stroke="#C0392B" stroke-width="2"/>
+  <text x="885" y="48" text-anchor="middle" font-size="17" font-weight="bold" fill="#8E2A1F">Oracle 21c XE</text>
+  <text x="885" y="70" text-anchor="middle" font-size="13" fill="#333">XEPDB1 · bib_6403_1</text>
+  <text x="885" y="96" text-anchor="middle" font-size="13" fill="#555">12 tabele, vederi</text>
+  <text x="885" y="116" text-anchor="middle" font-size="13" fill="#555">pkg_biblioteca</text>
+  <text x="885" y="136" text-anchor="middle" font-size="13" fill="#555">triggere</text>
+  <text x="885" y="160" text-anchor="middle" font-size="12" fill="#C0392B">Docker: elib-app-db</text>
+  <!-- sageti orizontale -->
+  <line x1="172" y1="95" x2="226" y2="95" stroke="#37474F" stroke-width="2" marker-end="url(#s)" marker-start="url(#s)"/>
+  <line x1="452" y1="95" x2="506" y2="95" stroke="#37474F" stroke-width="2" marker-end="url(#s)"/>
+  <line x1="732" y1="95" x2="786" y2="95" stroke="#37474F" stroke-width="2" marker-end="url(#s)" marker-start="url(#s)"/>
+  <text x="759" y="86" text-anchor="middle" font-size="11" fill="#555">SQL</text>
+  <!-- core -->
+  <rect x="230" y="245" width="500" height="105" rx="10" fill="#FFF8E1" stroke="#B7950B" stroke-width="2"/>
+  <text x="480" y="280" text-anchor="middle" font-size="18" font-weight="bold" fill="#7D6608">ELibrary.Core</text>
+  <text x="480" y="305" text-anchor="middle" font-size="14" fill="#333">modelul domeniului: Book, Copy, Reader, Loan...</text>
+  <text x="480" y="328" text-anchor="middle" font-size="13" fill="#555">validare, reguli de afișare · nu depinde de nimic</text>
+  <line x1="340" y1="167" x2="340" y2="241" stroke="#37474F" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#s)"/>
+  <line x1="620" y1="167" x2="620" y2="241" stroke="#37474F" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#s)"/>
+  <text x="350" y="210" font-size="12" fill="#555">folosește</text>
+  <text x="630" y="210" font-size="12" fill="#555">folosește</text>
+  <!-- teste -->
+  <rect x="790" y="255" width="190" height="85" rx="10" fill="#F3EAF7" stroke="#6A1B9A" stroke-width="2"/>
+  <text x="885" y="288" text-anchor="middle" font-size="17" font-weight="bold" fill="#4A148C">ELibrary.Tests</text>
+  <text x="885" y="312" text-anchor="middle" font-size="13" fill="#555">xUnit: teste unitare</text>
+  <text x="885" y="330" text-anchor="middle" font-size="13" fill="#555">și de integrare</text>
+  <line x1="788" y1="298" x2="734" y2="298" stroke="#6A1B9A" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#s)"/>
+  <line x1="830" y1="253" x2="700" y2="168" stroke="#6A1B9A" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#s)"/>
+  <!-- legenda -->
+  <line x1="230" y1="410" x2="280" y2="410" stroke="#37474F" stroke-width="2" marker-end="url(#s)"/>
+  <text x="290" y="415" font-size="13" fill="#444">apel la execuție</text>
+  <line x1="450" y1="410" x2="500" y2="410" stroke="#37474F" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#s)"/>
+  <text x="510" y="415" font-size="13" fill="#444">referință între proiecte (dependență la compilare)</text>
+</svg></body></html>

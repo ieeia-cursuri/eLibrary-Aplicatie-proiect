@@ -1,0 +1,20 @@
+# rezultatele compilarii .NET
+bin/
+obj/
+publish/
+*.user
+.vs/
+TestResults/
+# configurarea locala (parole proprii); in repository este doar exemplul
+appsettings.Local.json
+# jurnalele aplicatiei
+logs/
+# fisiere de lucru ale autorului
+.lucru/
+# fisiere temporare Word (cand documentul este deschis)
+~$*.docx
+# editoare si sistem
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

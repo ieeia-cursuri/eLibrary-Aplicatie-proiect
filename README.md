@@ -1,0 +1,64 @@
+# Aplicația desktop eLibrary
+
+**Îndrumar de laborator în 14 lucrări: gestiunea unei biblioteci în C# și Windows Forms, cu Oracle.**
+Construim pas cu pas aplicația desktop a bibliotecii universitare: catalogul, cititorii, împrumuturile și returnările, fișa cititorului, rapoartele cu grafice și autentificarea. Aplicația este scrisă în **C# 14 / .NET 10** cu **Windows Forms** și lucrează cu o bază **Oracle Database 21c XE** prin **ODP.NET**.
+
+Fiecare lucrare are o etapă, adică un tag `etapa-NN`. Un tag conține proiectul exact în starea de la sfârșitul lucrării. Pentru fiecare etapă găsești:
+
+- **lecția**, cu teoria și partea practică puse în paralel (`docs/NN-*.md`);
+- **codul** aplicației (`src/`) și **testele** automate (`tests/`);
+- **documentul Word** al îndrumarului, atașat release-ului.
+
+Baza de date vine din proiectul [eLibrary-DataBase-proiect](https://github.com/ieeia-cursuri/eLibrary-DataBase-proiect), dar repository-ul de față este independent: baza se creează singură, din `sql/` (Anexa A).
+Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
+
+## Cuprinsul etapelor
+
+| Etapa | Lucrarea | Lecția | Stare |
+|----|----|----|----|
+| `etapa-00` | Introducere: aplicația, arhitectura și baza de date | [00-introducere](docs/00-introducere.md) · [Anexa A](docs/anexa-a-baza-de-date.md) | publicată |
+
+## Ce trebuie instalat
+
+| Program | Pentru ce | Când |
+|----|----|----|
+| [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) | compilarea și rularea aplicației | Lucrarea 1 |
+| [Visual Studio 2026 Community](https://visualstudio.microsoft.com/) (sarcina *.NET desktop development*) sau VS Code cu C# Dev Kit | editorul și designerul de ferestre | Lucrarea 1 |
+| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | baza de date Oracle (și testele automate) | Lucrarea 0 |
+| [Git](https://git-scm.com/downloads) | descărcarea etapelor | opțional |
+| [pandoc](https://pandoc.org/installing.html) | doar pentru a regenera documentul Word | opțional |
+
+Aplicația Windows Forms rulează pe **Windows**. Testele automate rulează și pe Linux sau macOS.
+
+## Pornirea rapidă
+
+```powershell
+docker compose up -d                          # baza de date (prima data: cateva minute)
+dotnet run --project src/ELibrary.App         # aplicatia (de la etapa-01)
+powershell -ExecutionPolicy Bypass -File tests/ruleaza.ps1     # testele
+```
+
+## Cum folosești o etapă
+
+```powershell
+git clone https://github.com/ieeia-cursuri/eLibrary-Aplicatie-proiect
+cd eLibrary-Aplicatie-proiect
+git switch --detach etapa-00          # proiectul la sfarsitul etapei alese
+```
+
+Fără Git: pagina [Releases](https://github.com/ieeia-cursuri/eLibrary-Aplicatie-proiect/releases) → etapa dorită → *Source code (zip)* și documentul Word.
+
+Vrei să rezolvi singur lucrarea următoare și să compari apoi cu soluția?
+
+```powershell
+git switch -c incercarea-mea etapa-00   # pornesti de la etapa 0
+git diff etapa-01                       # la final, compari cu solutia
+```
+
+## Documentul Word
+
+`word/eLibrary-Aplicatie-proiect.docx` se generează din lecții (nu se editează de mână):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/genereaza-word.ps1
+```

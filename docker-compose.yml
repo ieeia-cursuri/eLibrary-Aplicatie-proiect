@@ -1,0 +1,29 @@
+# Baza de date a aplicatiei eLibrary: Oracle Database 21c XE, baza conectabila XEPDB1.
+# La prima pornire (volum gol) se creeaza contul echipei bib_6403_1 si se ruleaza
+# scripturile din sql/, in ordine (Anexa A a indrumarului).
+#   docker compose up -d          porneste baza (prima data: descarca imaginea, ~2,6 GB)
+#   docker compose down -v        sterge baza; la urmatorul "up" se creeaza din nou
+services:
+  db:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: elib-app-db
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-oracle}   # parola lui SYS si SYSTEM (doar pentru laborator)
+    ports:
+      # 1523 pe calculator: 1521 este de obicei ocupat de un Oracle XE instalat local,
+      # iar 1522 de baza proiectului eLibrary DB
+      - "127.0.0.1:${DB_PORT:-1523}:1521"
+    volumes:
+      - elib-app-data:/opt/oracle/oradata
+      - ./sql:/sql:ro
+      - ./docker:/docker:ro
+      - ./docker/initdb:/container-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+volumes:
+  elib-app-data:

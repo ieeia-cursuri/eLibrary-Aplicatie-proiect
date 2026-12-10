@@ -1,0 +1,24 @@
+# La fiecare push (inclusiv la tag-urile etapa-NN) GitHub ruleaza testele proiectului
+# pe un calculator Linux cu Docker si .NET: acelasi script ca tests/ruleaza.ps1 pe Windows.
+# Aplicatia Windows Forms se compileaza si pe Linux (EnableWindowsTargeting), dar
+# ferestrele ei se pot porni doar pe Windows.
+name: Teste
+
+on:
+  push:
+    branches: [main]
+    tags: ["etapa-*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Baza de date si testele .NET
+        shell: pwsh
+        run: ./tests/ruleaza.ps1

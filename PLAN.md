@@ -1,0 +1,65 @@
+# Planul proiectului „Aplicația desktop eLibrary”
+
+Aplicația desktop a bibliotecii, pereche cu proiectul de baze de date eLibrary DB.
+Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea, împreună cu baza de date.
+
+## Etapele
+
+- [x] `etapa-00` – Introducere: scheletul repo-ului, baza de date (Anexa A), rulatorul de teste, generatorul Word
+- [ ] `etapa-01` – Mediul de lucru: .NET, soluția și prima fereastră
+- [ ] `etapa-02` – Modelul domeniului în C#: clase, validare, teste unitare
+- [ ] `etapa-03` – Conectarea la Oracle cu ODP.NET și fișierul de configurare
+- [ ] `etapa-04` – Citirea datelor: comenzi, parametri, depozite
+- [ ] `etapa-05` – Fereastra catalogului: DataGridView, căutare și filtre
+- [ ] `etapa-06` – Gestiunea cititorilor: formulare de editare și validare
+- [ ] `etapa-07` – Împrumuturi și returnări prin pachetul PL/SQL
+- [ ] `etapa-08` – Tranzacții: o carte nouă, cu autori și exemplare
+- [ ] `etapa-09` – Fișa cititorului: master–detaliu și penalități
+- [ ] `etapa-10` – Rapoarte și grafice desenate cu GDI+
+- [ ] `etapa-11` – Programare asincronă: o interfață care nu îngheață
+- [ ] `etapa-12` – Autentificare și roluri
+- [ ] `etapa-13` – Livrarea aplicației: jurnal, erori, publicare
+- [ ] `etapa-14` – Predarea proiectului
+
+## Decizii (2026-12-10)
+
+1. **Numele repo-ului:** `ieeia-cursuri/eLibrary-Aplicatie-proiect`, la fel ca folderul local.
+2. **Tehnologia:** aplicație desktop **C# Windows Forms** (cerința titularului), nu aplicație web. Planul inițial (NestJS, React, TypeORM) a fost abandonat.
+3. **Proiect independent de eLibrary DB.** Repo-ul conține de la `etapa-00` baza aplicației în `sql/`:
+   - `01_schema.sql` și `02_date.sql` sunt copiile anexelor A și B din eLibrary DB;
+   - `03_obiecte.sql` adună obiectele din lucrările 10–13 folosite de aplicație: vederile `v_catalog`, `v_imprumuturi_curente`, `v_situatie_cititori`, `v_raport_lunar`, funcția `calificativ_cititor`, procedura `prelungeste_imprumut`, triggerele `trg_imprumuturi_bi` și `trg_exemplare_stare_au` (cu tabela `istoric_stare_exemplare`) și pachetul `pkg_biblioteca` cu corpul din soluțiile 12.10–12.12.
+
+   `docker-compose.yml` pornește containerul `elib-app-db` (port local **1523**; 1522 rămâne pentru baza din eLibrary DB). La prima pornire, initdb creează contul și rulează scripturile. Contul este același ca în eLibrary DB (`bib_6403_1`), deci aplicația poate folosi și baza din acel proiect, după ce rulăm acolo `03_obiecte.sql`. **Anexa A** (`docs/anexa-a-baza-de-date.md`) explică baza și include scripturile (`<!-- include -->`).
+4. **Word:** nu există un model Word pentru aplicație. Folosim copia modelului eLibrary DB (`model/eLibrary-Aplicatie-proiect.docx`): aceleași stiluri, casete și pagina de gardă. Scriptul schimbă textele de pe pagina de gardă (`scripts/word.lua`) și antetul („Aplicația desktop eLibrary · Îndrumar de laborator”). Filtrul colorează și codul C#.
+5. **Structura soluției:** `ELibrary.slnx` (formatul nou de soluție din .NET 10) cu patru proiecte:
+   - `src/ELibrary.Core` (`net10.0`): modelul și regulile fără dependențe;
+   - `src/ELibrary.Data` (`net10.0`): accesul la Oracle;
+   - `src/ELibrary.App` (`net10.0-windows`): Windows Forms;
+   - `tests/ELibrary.Tests` (`net10.0`): xUnit.
+
+   Testele nu depind de proiectul Windows: rulează și pe Linux (GitHub Actions).
+6. **Versiunile** (decembrie 2026):
+   - .NET 10 (LTS, SDK 10.0.400) cu C# 14. .NET 11 a apărut, dar este o versiune cu suport scurt (STS);
+   - `Oracle.ManagedDataAccess.Core` 23.26.401;
+   - `Microsoft.Extensions.Configuration.Json` și `.EnvironmentVariables` 10.0.16;
+   - `xunit.v3` 4.0.4, `xunit.runner.visualstudio` 4.0.2, `Microsoft.NET.Test.Sdk` 18.13.0.
+7. **Testele:** un singur script, `tests/ruleaza.ps1`, care merge în Windows PowerShell 5.1 și în PowerShell 7 (Linux, GitHub Actions). Pașii:
+   - pornește containerul de test `elib-app-test` (fără volum, port `127.0.0.1:1524`);
+   - creează baza din `sql/` și rulează verificările `tests/db/*.sql`;
+   - rulează `dotnet test` pe soluție, cu șirul de conexiune al bazei de test în variabila `ELIB_ConnectionStrings__Biblioteca`.
+
+   `-FaraBaza` rulează doar testele unitare. Pe GitHub Actions (Ubuntu), aplicația Windows Forms se compilează cu `EnableWindowsTargeting`.
+8. **Denumirile:** identificatorii C# sunt în engleză (`Book`, `Copy`, `Reader`, `Loan`), conform regulii comune. Comentariile și textele interfeței sunt în română. Tabelele și coloanele păstrează numele din eLibrary DB.
+9. **Formularele** au fișiere `*.Designer.cs` scrise în stilul generat de Visual Studio. Studentul le poate deschide în designer și le poate compara cu ce generează el.
+10. **Capturile de ecran** din lecții sunt reale. Le produce `scripts/Capturi` (proiect separat, în afara soluției), care deschide ferestrele aplicației pe baza de test și le salvează cu `DrawToBitmap`. Rezultatele obținute pe 10.12.2026: datele relative (împrumuturile în curs) se schimbă odată cu data curentă.
+11. **Regulile bibliotecii rămân în baza de date:** aplicația face împrumuturile, returnările, prelungirile și rezervările numai prin `pkg_biblioteca` și traduce erorile `ORA-20xxx` în mesaje. Nu dublează regulile în C#.
+12. **Exercițiile „Lucrează singur”** cer etapa următoare, iar soluția este tag-ul următor (regula comună). De aceea nu există folder `solutii/`. Întrebările de verificare au răspunsurile în `<details>`.
+13. **Parolele de laborator** sunt păstrate în repo, cu acordul titularului:
+    - contul echipei: `bib_6403_1` / `Bib6403_1`;
+    - `oracle` pentru SYS/SYSTEM în containere;
+    - conturile aplicației din Lucrarea 12.
+14. **Ritmul:** cap-coadă, cu commit, tag, push, release și catalog la fiecare etapă. Titularul verifică la final.
+
+## Corecturi și note
+
+- (încă nimic)
