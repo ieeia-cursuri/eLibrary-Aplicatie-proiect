@@ -18,3 +18,7 @@ logs/
 .idea/
 Thumbs.db
 .DS_Store
+
+# site-ul generat local cu mkdocs (pe GitHub il construieste workflow-ul site.yml)
+_site/
+__pycache__/
