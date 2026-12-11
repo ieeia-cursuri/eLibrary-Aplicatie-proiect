@@ -391,18 +391,24 @@ git commit -m "Etapa 5: rezumatul catalogului"
 >
 > Faceți commit-uri dese, ca niște puncte de salvare dintr-un joc. De fiecare dată când ceva merge (un test trece, o fereastră se deschide), faceți un commit. Dacă după aceea stricați ceva, vă întoarceți la ultimul punct bun.
 
-**Nivelul 3: copia online.** Repository-ul îndrumarului se poate doar citi: **nu puteți face `git push` în el**. Vă faceți deci propria copie pe GitHub, numită **fork**:
+**Nivelul 3: copia online.** Repository-ul îndrumarului este complet: toate etapele sunt deja publicate. De aceea, după `git clone` aveți pe calculator **tot proiectul**: istoricul, toate etapele și toate tag-urile. Nu mai aveți nevoie de repository-ul îndrumarului ca să lucrați. Pentru o copie de siguranță online, vă faceți **propriul repository** pe GitHub și lucrați în el complet independent. Poate fi **public** sau **privat**; privat înseamnă că rezolvările voastre nu sunt vizibile pentru alții.
 
-1. Intrați în cont pe GitHub (unul gratuit e suficient) și deschideți https://github.com/ieeia-cursuri/eLibrary-Aplicatie-proiect.
-2. Apăsați **Fork** (sus, în dreapta), apoi **Create fork**. Pe GitHub apare repository-ul `numele-vostru/eLibrary-Aplicatie-proiect`, unde `numele-vostru` este numele contului vostru. Un fork al unui repository public este și el public.
-3. În folderul proiectului de pe calculator, adăugați copia voastră ca a doua adresă (*remote*), cu numele `al-meu`, apoi trimiteți ramura:
+1. Pe GitHub (un cont gratuit e suficient): **New repository** (butonul **+** din dreapta sus) → un nume, de exemplu `elibrary` → **Public** sau **Private** → **nu** bifați *Add a README*: repository-ul trebuie să fie gol → **Create repository**.
+2. În folderul proiectului de pe calculator:
 
 ```powershell
-git remote add al-meu https://github.com/numele-vostru/eLibrary-Aplicatie-proiect.git
-git push -u al-meu lucrul-meu
+git remote set-url origin https://github.com/numele-vostru/elibrary.git
+git push -u origin --all
+git push origin --tags
 ```
 
-`origin` rămâne adresa îndrumarului, de unde primiți etapele. `al-meu` este adresa voastră, unde vă salvați munca. `-u` (*upstream*) ține minte legătura dintre ramura `lucrul-meu` și copia ei online. După aceea, un simplu `git push` e suficient. La primul push, Git vă cere să vă autentificați pe GitHub, într-o fereastră a browserului.
+`numele-vostru` este numele contului vostru de GitHub, iar `elibrary` numele ales pentru repository.
+
+- `git remote set-url origin ...` schimbă adresa lui `origin` (adresa de la care ați clonat): până acum era repository-ul îndrumarului, de acum este repository-ul vostru.
+- `git push -u origin --all` trimite toate ramurile (`main` și ramurile voastre, de exemplu `lucrul-meu`). `-u` (*upstream*) ține minte legătura dintre fiecare ramură și copia ei online; după aceea, un simplu `git push` e suficient.
+- `git push origin --tags` trimite tag-urile, adică etapele (`etapa-00` … `etapa-14`). Astfel, și repository-ul vostru online are toate etapele, pentru comparații.
+
+La primul push, Git vă cere să vă autentificați pe GitHub, într-o fereastră a browserului.
 
 **Rutina zilnică**, după ce ați lucrat:
 
@@ -411,6 +417,11 @@ git add .
 git commit -m "ce am lucrat azi"
 git push
 ```
+
+> [!NOTE]
+> **Copia online este doar o copie de siguranță**
+>
+> Puteți lucra și fără ea: după `git clone`, totul există deja pe calculatorul vostru (etapele, soluțiile, istoricul). Copia online vă apără doar de pierderea sau schimbarea calculatorului.
 
 #### Rezultat
 
@@ -440,7 +451,33 @@ Commit-ul:
  create mode 100644 src/ELibrary.Core/RomanianText.cs
 ```
 
-La primul `git push -u al-meu lucrul-meu`, ultimul rând confirmă legătura: `branch 'lucrul-meu' set up to track 'al-meu/lucrul-meu'.`
+La primul `git push -u origin --all`, Git confirmă legătura pentru fiecare ramură:
+
+```text
+branch 'lucrul-meu' set up to track 'origin/lucrul-meu'.
+branch 'main' set up to track 'origin/main'.
+```
+
+Iar `git push origin --tags` trimite cele 15 etape:
+
+```text
+ * [new tag]         etapa-00 -> etapa-00
+ * [new tag]         etapa-01 -> etapa-01
+...
+ * [new tag]         etapa-14 -> etapa-14
+```
+
+> [!TIP]
+> **Sfat: dacă profesorul publică o corectură**
+>
+> Repository-ul vostru nu mai este legat de cel al îndrumarului. Ca să primiți o corectură, adăugați adresa îndrumarului cu numele `curs` și aduceți noutățile:
+>
+> ```powershell
+> git remote add curs https://github.com/ieeia-cursuri/eLibrary-Aplicatie-proiect.git
+> git fetch curs --tags
+> ```
+>
+> Prima comandă se dă o singură dată. Corecturile ajung în `curs/main`: le vedeți cu `git log --oneline main..curs/main`, iar `git switch main`, apoi `git merge curs/main` le aduc în ramura voastră `main`.
 
 ### Comparați-vă cu soluția
 
@@ -486,9 +523,9 @@ Fișierele voastre din `src/ELibrary.Core` nu apar în listă: sunt identice cu 
 
 Aceiași pași se pot face și cu butoane:
 
-- **GitHub Desktop** (https://desktop.github.com): *Clone repository*, *Current branch → New branch*, *Commit to lucrul-meu*, apoi *Publish branch* (prima dată) și *Push*. Pentru copia online aveți nevoie tot de un fork: dacă nu aveți voie să scrieți în repository-ul îndrumarului, GitHub Desktop vă propune singur să-l faceți.
-- **Visual Studio 2026**: fereastra **Git Changes** (meniul *View → Git Changes*) are lista fișierelor modificate, câmpul pentru mesaj, butonul **Commit All** și butonul **Push**. Ramura curentă apare în colțul din dreapta jos; un clic pe ea vă lasă să creați o ramură sau să schimbați ramura.
-- **Panoul Source Control din VS Code** (iconița cu ramificații din bara din stânga): lista fișierelor modificate, butonul **+** (echivalentul lui `git add`), câmpul pentru mesaj și butonul **Commit**, apoi **Publish Branch** prima dată (alegeți remote-ul `al-meu`) și **Sync Changes** după aceea (trimite commit-urile noi, ca `git push`). Numele ramurii apare în colțul din stânga jos; un clic pe el vă lasă să creați o ramură sau să schimbați ramura.
+- **GitHub Desktop** (https://desktop.github.com): *Clone repository*, *Current branch → New branch*, *Commit to lucrul-meu*, apoi *Push origin*. Adresa lui `origin` se schimbă și din *Repository → Repository settings → Remote*, cu adresa repository-ului vostru.
+- **Visual Studio 2026**: fereastra **Git Changes** (meniul *View → Git Changes*) are lista fișierelor modificate, câmpul pentru mesaj, butonul **Commit All** și butonul **Push** (trimite commit-urile în repository-ul vostru, adică în `origin`, după ce i-ați schimbat adresa). Ramura curentă apare în colțul din dreapta jos; un clic pe ea vă lasă să creați o ramură sau să schimbați ramura.
+- **Panoul Source Control din VS Code** (iconița cu ramificații din bara din stânga): lista fișierelor modificate, butonul **+** (echivalentul lui `git add`), câmpul pentru mesaj și butonul **Commit**, apoi **Sync Changes** (trimite commit-urile noi în repository-ul vostru, ca `git push`). Pentru o ramură nouă, încă netrimisă, butonul se numește **Publish Branch**. Numele ramurii apare în colțul din stânga jos; un clic pe el vă lasă să creați o ramură sau să schimbați ramura.
 
 > [!NOTE]
 > **Unde rulați comenzile git**
