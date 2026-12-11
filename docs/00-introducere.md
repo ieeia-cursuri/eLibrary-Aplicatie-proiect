@@ -6,7 +6,8 @@
 > - aflați ce aplicație construim și ce știe să facă la final;
 > - înțelegeți arhitectura pe straturi a aplicației și rolul fiecărui proiect din soluție;
 > - porniți baza de date Oracle a aplicației într-un container Docker;
-> - învățați cum lucrați cu etapele proiectului și cu testele automate.
+> - învățați cum lucrați cu etapele proiectului și cu testele automate;
+> - lucrați pe o ramură proprie, vă salvați munca cu commit-uri și pe GitHub și o comparați cu soluția etapei.
 
 ## 0.1 Obiectivul etapei
 
@@ -223,9 +224,278 @@ git diff --stat etapa-03 etapa-04            # ce fisiere s-au schimbat in Lucra
 
 ### Rezultat
 
-Exercițiul „Lucrează singur” de la sfârșitul fiecărei lecții cere lucrarea următoare: porniți de la `etapa-NN`, implementați, apoi verificați cu testele din `etapa-(NN+1)` și comparați cu `git diff`.
+Exercițiul „Lucrează singur” de la sfârșitul fiecărei lecții cere lucrarea următoare: porniți de la `etapa-NN`, implementați, apoi verificați cu testele din `etapa-(NN+1)` și comparați cu `git diff`. Dacă folosiți Git pentru prima dată, secțiunea următoare, 0.8, explică pe larg aceste comenzi și cum vă salvați munca.
 
-## 0.8 Testele automate
+## 0.8 Cum lucrați cu etapele și cum vă salvați munca
+
+Dacă folosiți Git pentru prima dată, citiți această secțiune înainte de Lucrarea 1. Ea răspunde la trei întrebări: cum ajungeți la codul unei etape, cum scrieți cod propriu fără să-l pierdeți și cum vă comparați rezultatul cu soluția.
+
+### Fără Git: citiți, descărcați, comparați
+
+Puteți urma îndrumarul și fără să scrieți nicio comandă Git:
+
+- **Lecțiile** se citesc direct pe GitHub, în folderul `docs/` al repository-ului [ieeia-cursuri/eLibrary-Aplicatie-proiect](https://github.com/ieeia-cursuri/eLibrary-Aplicatie-proiect), sau pe site-ul îndrumarului, https://ieeia-cursuri.github.io/eLibrary-Aplicatie-proiect/.
+- **Codul unei etape** se descarcă din pagina **Releases** a repository-ului: alegeți etapa (de exemplu `etapa-05`), apoi **Source code (zip)**. În aceeași pagină găsiți și documentul Word al îndrumarului, așa cum era la acea etapă.
+- **Diferențele dintre două etape** se văd în browser. De exemplu, tot ce s-a schimbat de la etapa 4 la etapa 5: https://github.com/ieeia-cursuri/eLibrary-Aplicatie-proiect/compare/etapa-04...etapa-05. Schimbați numerele din adresă pentru alte etape.
+- **Pentru rulare** aveți nevoie de **Docker Desktop**, pentru baza de date (`docker compose up -d`, secțiunea 0.5), și, din Lucrarea 1, de **.NET 10 SDK**, pentru aplicație (`dotnet run --project src/ELibrary.App`). Aplicația este Windows Forms, deci fereastra ei pornește doar pe Windows.
+
+Când vreți să scrieți cod propriu, Git devine util: vă păstrează fiecare variantă și vă arată exact prin ce diferă munca voastră de soluție.
+
+### Patru noțiuni: commit, tag, ramură, HEAD
+
+#### Teorie
+
+- **Commit** – o „fotografie” a tuturor fișierelor proiectului la un moment dat, cu un mesaj care spune ce s-a schimbat. Commit-urile se înșiră unul după altul și formează **istoricul**. Fiecare are un cod unic, de exemplu `ce59145`.
+- **Tag** (etichetă) – un **semn de carte fix**, pus pe un commit. `etapa-05` arată mereu același commit: codul de la sfârșitul Lucrării 5. Tag-urile îndrumarului nu se mută niciodată.
+- **Ramură** (*branch*) – un **semn de carte care avansează**. Când faceți un commit pe o ramură, ramura se mută singură pe commit-ul nou. Ramura principală a îndrumarului se numește `main` și conține ultima versiune.
+- **HEAD** – înseamnă **„tu ești aici”**: commit-ul ale cărui fișiere le vedeți acum în folder. De obicei, HEAD arată spre o ramură și, prin ea, spre ultimul ei commit.
+
+#### În proiect
+
+Istoricul îndrumarului, simplificat. Fiecare `o` este un commit:
+
+```text
+  etapa-00   etapa-03   etapa-04   etapa-05          etapa-14
+     |          |          |          |                 |
+     o-- ... ---o----------o----------o---- ... --------o  <- main  <- HEAD
+```
+
+Fiecare tag arată spre commit-ul de la sfârșitul unei lucrări. `main` arată spre ultimul commit. După `git clone`, HEAD arată spre `main`, deci în folder vedeți ultima versiune a îndrumarului.
+
+#### Rezultat
+
+`git log --oneline --decorate` afișează istoricul, cu tag-urile și ramurile fiecărui commit. De exemplu, două etape:
+
+```text
+ce59145 (tag: etapa-04) Etapa 4: Citirea datelor: comenzi, parametri, depozite
+9df4584 (tag: etapa-03) Etapa 3: Conectarea la Oracle cu ODP.NET și fișierul de configurare
+```
+
+### Starea „detached HEAD” și ramura proprie
+
+#### Teorie
+
+`git checkout etapa-04` (sau `git switch --detach etapa-04`, ca în secțiunea 0.7) mută HEAD pe commit-ul etichetat `etapa-04`, iar fișierele din folder devin cele de la sfârșitul Lucrării 4. Un tag nu avansează, deci HEAD nu mai stă pe o ramură, ci direct pe un commit. Git numește această stare **detached HEAD** („HEAD desprins”):
+
+```text
+  etapa-00   etapa-03   etapa-04   etapa-05          etapa-14
+     |          |          |          |                 |
+     o-- ... ---o----------o----------o---- ... --------o  <- main
+                           ^
+                          HEAD
+```
+
+Ca să priviți codul unei etape, starea aceasta e perfectă. Problema apare dacă scrieți cod și faceți commit-uri în ea. Commit-urile noi (`A`, `B`) pornesc din `etapa-04`, dar **nicio ramură nu le ține minte**: doar HEAD arată spre ele.
+
+```text
+                       etapa-04
+                           |
+     o-- ... ---o----------o----------o---- ... --------o  <- main
+                            \
+                             A----B  <- HEAD  (nicio ramură nu le ține minte)
+```
+
+După `git switch main`, HEAD pleacă spre `main`, iar `A` și `B` rămân fără niciun nume. Nu le mai vedeți în `git log`, iar Git le șterge singur după o vreme. Git vă avertizează, dar avertismentul se trece ușor cu vederea.
+
+#### În proiect
+
+Soluția este să creați o ramură proprie chiar de la început, într-un singur pas:
+
+```powershell
+git switch -c lucrul-meu etapa-04
+```
+
+`switch -c` (*create*) creează ramura `lucrul-meu` pe commit-ul `etapa-04` și vă mută pe ea. Fișierele din folder sunt cele de la sfârșitul Lucrării 4, ca după `checkout`, dar acum lucrați pe o ramură. Fiecare commit nou o face să avanseze:
+
+```text
+                       etapa-04
+                           |
+     o-- ... ---o----------o----------o---- ... --------o  <- main
+                            \
+                             A----B  <- lucrul-meu  <- HEAD
+```
+
+> [!TIP]
+> **De reținut**
+>
+> Tag-ul e pentru privit, ramura e pentru lucrat.
+
+#### Rezultat
+
+Mesajul afișat de `git checkout etapa-04` (Git 2.51), în care Git însuși recomandă `git switch -c`:
+
+```text
+Note: switching to 'etapa-04'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+...
+HEAD is now at ce59145 Etapa 4: Citirea datelor: comenzi, parametri, depozite
+```
+
+Avertismentul care apare dacă ați făcut totuși un commit în starea *detached HEAD* și plecați spre `main`:
+
+```text
+Warning: you are leaving 1 commit behind, not connected to
+any of your branches:
+
+  ba12d0d Incercarea mea
+
+If you want to keep it by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> ba12d0d
+```
+
+Dacă vedeți acest mesaj, munca nu e încă pierdută: rulați imediat comanda propusă, cu un nume de ramură (`git branch salvare ba12d0d`, cu codul din mesajul vostru). Iar cu ramura creată de la început:
+
+```text
+PS> git switch -c lucrul-meu etapa-04
+Switched to a new branch 'lucrul-meu'
+```
+
+### Cum vă salvați munca: trei niveluri
+
+#### Teorie
+
+Munca voastră poate fi salvată în trei locuri, fiecare mai sigur decât cel dinainte:
+
+| Nivel | Ce faceți | Unde ajunge munca | Vă apără de |
+|---|---|---|---|
+| 1. Fișierul | **Ctrl+S** în editor | pe disc | închiderea editorului |
+| 2. Istoricul local | `git add` + `git commit` | în istoricul Git din folderul proiectului | o modificare greșită: vă întoarceți la orice commit |
+| 3. Copia online | `git push` | pe GitHub, în contul vostru | pierderea sau schimbarea calculatorului |
+
+#### În proiect
+
+**Nivelul 2: commit-ul.** Trei comenzi, pe ramura voastră:
+
+```powershell
+git status
+git add .
+git commit -m "Etapa 5: rezumatul catalogului"
+```
+
+- `git status` arată ce s-a schimbat de la ultimul commit: fișierele modificate și fișierele noi (*untracked*, pe care Git nu le urmărește încă).
+- `git add .` pregătește toate schimbările din folderul curent (punctul) pentru commit.
+- `git commit -m "..."` face „fotografia”, cu un mesaj scurt despre ce ați lucrat.
+
+> [!TIP]
+> **Sfat**
+>
+> Faceți commit-uri dese, ca niște puncte de salvare dintr-un joc. De fiecare dată când ceva merge (un test trece, o fereastră se deschide), faceți un commit. Dacă după aceea stricați ceva, vă întoarceți la ultimul punct bun.
+
+**Nivelul 3: copia online.** Repository-ul îndrumarului se poate doar citi: **nu puteți face `git push` în el**. Vă faceți deci propria copie pe GitHub, numită **fork**:
+
+1. Intrați în cont pe GitHub (unul gratuit e suficient) și deschideți https://github.com/ieeia-cursuri/eLibrary-Aplicatie-proiect.
+2. Apăsați **Fork** (sus, în dreapta), apoi **Create fork**. Pe GitHub apare repository-ul `numele-vostru/eLibrary-Aplicatie-proiect`, unde `numele-vostru` este numele contului vostru. Un fork al unui repository public este și el public.
+3. În folderul proiectului de pe calculator, adăugați copia voastră ca a doua adresă (*remote*), cu numele `al-meu`, apoi trimiteți ramura:
+
+```powershell
+git remote add al-meu https://github.com/numele-vostru/eLibrary-Aplicatie-proiect.git
+git push -u al-meu lucrul-meu
+```
+
+`origin` rămâne adresa îndrumarului, de unde primiți etapele. `al-meu` este adresa voastră, unde vă salvați munca. `-u` (*upstream*) ține minte legătura dintre ramura `lucrul-meu` și copia ei online. După aceea, un simplu `git push` e suficient. La primul push, Git vă cere să vă autentificați pe GitHub, într-o fereastră a browserului.
+
+**Rutina zilnică**, după ce ați lucrat:
+
+```powershell
+git add .
+git commit -m "ce am lucrat azi"
+git push
+```
+
+#### Rezultat
+
+`git status` după ce ați modificat `src/ELibrary.Core/Models/Copy.cs` și ați creat două clase noi în `src/ELibrary.Core/`:
+
+```text
+On branch lucrul-meu
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   src/ELibrary.Core/Models/Copy.cs
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	src/ELibrary.Core/CatalogSummary.cs
+	src/ELibrary.Core/RomanianText.cs
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+Commit-ul:
+
+```text
+[lucrul-meu 74347b1] Etapa 5: rezumatul catalogului
+ 3 files changed, 37 insertions(+)
+ create mode 100644 src/ELibrary.Core/CatalogSummary.cs
+ create mode 100644 src/ELibrary.Core/RomanianText.cs
+```
+
+La primul `git push -u al-meu lucrul-meu`, ultimul rând confirmă legătura: `branch 'lucrul-meu' set up to track 'al-meu/lucrul-meu'.`
+
+### Comparați-vă cu soluția
+
+#### În proiect
+
+Soluția unei lucrări este tag-ul ei: ați pornit de la `etapa-04` și ați scris singuri Lucrarea 5, deci vă comparați cu `etapa-05`:
+
+```powershell
+git diff etapa-05
+git diff --stat etapa-05 -- src tests/ELibrary.Tests
+```
+
+- `git diff etapa-05` arată, rând cu rând, prin ce diferă fișierele voastre de soluția Lucrării 5. Rândurile cu `-` sunt în soluție și lipsesc la voi; rândurile cu `+` sunt la voi și nu sunt în soluție. Ieșirea lungă se parcurge cu săgețile; ieșiți cu tasta `q`.
+- Diferă și lecțiile, testele SQL și documentul Word, pentru că ele vin odată cu etapa. Ca să vedeți doar codul, puneți după `--` folderele care vă interesează. `--stat` afișează doar lista fișierelor și numărul de rânduri diferite.
+
+Ca să vă mutați între versiuni, schimbați ramura:
+
+```powershell
+git switch main
+git switch lucrul-meu
+```
+
+`git switch main` aduce în folder ultima versiune a îndrumarului, iar `git switch lucrul-meu` vă întoarce la munca voastră. Faceți întâi commit: cu modificări nesalvate în Git, schimbarea ramurii se oprește cu eroarea `Your local changes to the following files would be overwritten by checkout`.
+
+#### Rezultat
+
+`git diff --stat etapa-05 -- src tests/ELibrary.Tests`, după ce ați scris clasele din `ELibrary.Core`, dar nu și fereastra catalogului și testele ei:
+
+```text
+ src/ELibrary.App/AppCulture.cs                   |  21 --
+ src/ELibrary.App/CatalogForm.Designer.cs         | 381 -----------------------
+ src/ELibrary.App/CatalogForm.cs                  | 143 ---------
+ src/ELibrary.App/MainForm.Designer.cs            |  21 +-
+ src/ELibrary.App/MainForm.cs                     |  23 --
+ src/ELibrary.App/Program.cs                      |   3 -
+ tests/ELibrary.Tests/Core/CatalogSummaryTests.cs |  59 ----
+ 7 files changed, 1 insertion(+), 650 deletions(-)
+```
+
+Fișierele voastre din `src/ELibrary.Core` nu apar în listă: sunt identice cu soluția. Mai aveți de scris fereastra catalogului (`CatalogForm`), legătura ei cu meniul și testele.
+
+### Varianta fără linie de comandă
+
+Aceiași pași se pot face și cu butoane:
+
+- **GitHub Desktop** (https://desktop.github.com): *Clone repository*, *Current branch → New branch*, *Commit to lucrul-meu*, apoi *Publish branch* (prima dată) și *Push*. Pentru copia online aveți nevoie tot de un fork: dacă nu aveți voie să scrieți în repository-ul îndrumarului, GitHub Desktop vă propune singur să-l faceți.
+- **Visual Studio 2026**: fereastra **Git Changes** (meniul *View → Git Changes*) are lista fișierelor modificate, câmpul pentru mesaj, butonul **Commit All** și butonul **Push**. Ramura curentă apare în colțul din dreapta jos; un clic pe ea vă lasă să creați o ramură sau să schimbați ramura.
+- **Panoul Source Control din VS Code** (iconița cu ramificații din bara din stânga): lista fișierelor modificate, butonul **+** (echivalentul lui `git add`), câmpul pentru mesaj și butonul **Commit**, apoi **Publish Branch** prima dată (alegeți remote-ul `al-meu`) și **Sync Changes** după aceea (trimite commit-urile noi, ca `git push`). Numele ramurii apare în colțul din stânga jos; un clic pe el vă lasă să creați o ramură sau să schimbați ramura.
+
+> [!NOTE]
+> **Unde rulați comenzile git**
+>
+> Pe Windows, comenzile `git` din această secțiune merg la fel în PowerShell și în **Git Bash**, terminalul instalat odată cu Git (clic dreapta în folder → *Open Git Bash here*). Restul comenzilor din îndrumar sunt scrise pentru PowerShell.
+
+## 0.9 Testele automate
 
 ### Teorie
 
@@ -266,7 +536,7 @@ TOATE TESTELE AU TRECUT.
 
 Verificarea [tests/db/00_baza.sql](../tests/db/00_baza.sql) numără liniile din cele 12 tabele și verifică dacă obiectele din `03_obiecte.sql` există, sunt valide și răspund.
 
-## 0.9 Planul lucrărilor
+## 0.10 Planul lucrărilor
 
 | Lucrarea | Tema | Ce adaugă în aplicație |
 |----|----|----|
@@ -285,7 +555,7 @@ Verificarea [tests/db/00_baza.sql](../tests/db/00_baza.sql) numără liniile din
 | 13 | Livrarea aplicației | jurnal, tratarea globală a erorilor, `dotnet publish` |
 | 14 | Predarea proiectului | lista de verificare, extensii propuse, evaluare |
 
-## 0.10 Testează
+## 0.11 Testează
 
 1. Porniți baza de lucru și așteptați starea `(healthy)`:
 
@@ -301,11 +571,11 @@ Verificarea [tests/db/00_baza.sql](../tests/db/00_baza.sql) numără liniile din
    powershell -ExecutionPolicy Bypass -File tests/ruleaza.ps1
    ```
 
-## 0.11 Lucrează singur
+## 0.12 Lucrează singur
 
 Pregătiți-vă calculatorul pentru Lucrarea 1: instalați **.NET 10 SDK** și **Visual Studio 2026 Community** (cu sarcina *.NET desktop development*) sau **VS Code** cu extensia *C# Dev Kit*. Verificați instalarea cu `dotnet --info`. Apoi, pornind de la `etapa-00`, creați soluția `ELibrary.slnx` cu un proiect Windows Forms `src/ELibrary.App` și un proiect de teste `tests/ELibrary.Tests`. Verificați cu testele din `etapa-01`.
 
-## 0.12 Verificați-vă înțelegerea
+## 0.13 Verificați-vă înțelegerea
 
 > [!NOTE]
 > **Verificați-vă înțelegerea**
@@ -314,6 +584,7 @@ Pregătiți-vă calculatorul pentru Lucrarea 1: instalați **.NET 10 SDK** și *
 > 2. Ce se întâmplă cu baza de lucru dacă rulați `docker compose down`? Dar `docker compose down -v`?
 > 3. De ce regulile de împrumut sunt în pachetul PL/SQL, și nu în codul C#?
 > 4. De ce testele folosesc alt container decât baza de lucru?
+> 5. Ce diferență este între tag-ul `etapa-05` și o ramură? De ce lucrați pe ramura `lucrul-meu` și nu direct după `git checkout etapa-05`?
 
 <details>
 <summary>Răspunsuri</summary>
@@ -326,8 +597,10 @@ Pregătiți-vă calculatorul pentru Lucrarea 1: instalați **.NET 10 SDK** și *
 
 **4.** Testele modifică date și pornesc de la o bază curată. Un container separat, fără volum, nu atinge datele voastre de lucru și dă mereu același punct de plecare.
 
+**5.** Tag-ul este un semn de carte fix: arată mereu commit-ul de la sfârșitul Lucrării 5. Ramura avansează la fiecare commit. După `git checkout etapa-05` sunteți în starea *detached HEAD*: commit-urile făcute acolo nu sunt ținute minte de nicio ramură și se pot pierde când schimbați ramura. Pe `lucrul-meu`, fiecare commit rămâne în istoric (tag-ul e pentru privit, ramura e pentru lucrat).
+
 </details>
 
-## 0.13 Ce s-a schimbat
+## 0.14 Ce s-a schimbat
 
 Este prima etapă: repository-ul conține baza de date (`sql/`, `docker/`, `docker-compose.yml`), testele bazei (`tests/`), lecția de față și Anexa A (`docs/`), generatorul documentului Word (`scripts/`) și documentul generat (`word/`).

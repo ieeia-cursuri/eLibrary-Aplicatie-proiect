@@ -359,7 +359,7 @@ Aceeași fereastră, cu un șir de conexiune care indică portul 1599, pe care n
 
 ### Teorie
 
-Un **test de integrare** verifică lucrul cu o componentă reală: aici, baza de date Oracle. Este mai lent decât un test unitar și are nevoie de un server pornit, cu date cunoscute. Folosim baza de test (Lucrarea 0, secțiunea 0.8), creată din nou la fiecare rulare a scriptului `tests/ruleaza.ps1`. Scriptul îi dă testelor șirul de conexiune prin variabila de mediu `ELIB_ConnectionStrings__Biblioteca`.
+Un **test de integrare** verifică lucrul cu o componentă reală: aici, baza de date Oracle. Este mai lent decât un test unitar și are nevoie de un server pornit, cu date cunoscute. Folosim baza de test (Lucrarea 0, secțiunea 0.9), creată din nou la fiecare rulare a scriptului `tests/ruleaza.ps1`. Scriptul îi dă testelor șirul de conexiune prin variabila de mediu `ELIB_ConnectionStrings__Biblioteca`.
 
 ### În proiect
 

@@ -20,7 +20,7 @@ Construim scheletul aplicației: soluția .NET cu fereastra principală a biblio
 >
 > Instalați [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) și un editor: **Visual Studio 2026 Community**, cu sarcina *.NET desktop development* (are designerul de ferestre), sau **VS Code** cu extensia *C# Dev Kit*. Porniți de la `etapa-00` (Lucrarea 0).
 
-Din Lucrarea 0 folosim arhitectura pe straturi (secțiunea 0.4) și scriptul de teste (secțiunea 0.8).
+Din Lucrarea 0 folosim arhitectura pe straturi (secțiunea 0.4) și scriptul de teste (secțiunea 0.9).
 
 ## 1.3 .NET, SDK-ul și linia de comandă
 
